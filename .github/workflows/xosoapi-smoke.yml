@@ -39,7 +39,7 @@ jobs:
           if(failures)process.exit(1);
           NODE
       - name: Verify SEO sitemap and internal links
-        run: node tests/seo-content.test.cjs && node tests/page-scripts.test.cjs && node tests/chua-quay.test.cjs
+        run: node tests/seo-content.test.cjs && node tests/page-scripts.test.cjs && node tests/chua-quay.test.cjs && node tests/thong-ke-dung.test.cjs
       - name: Verify historical analytics module and fixture tests
         shell: bash
         run: |
