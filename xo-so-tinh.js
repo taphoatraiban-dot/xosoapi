@@ -4,7 +4,7 @@ const region=document.body.dataset.region, province=document.body.dataset.provin
 const keys=region==="MB"?["db","g1","g2","g3","g4","g5","g6","g7"]:["db","g1","g2","g3","g4","g5","g6","g7","g8"];
 const names={db:"Đặc biệt",g1:"Giải nhất",g2:"Giải nhì",g3:"Giải ba",g4:"Giải tư",g5:"Giải năm",g6:"Giải sáu",g7:"Giải bảy",g8:"Giải tám"};
 const clean=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase().replace(/[^a-z0-9]/g,"");
-const aliases={"TP. Hồ Chí Minh":["TP Hồ Chí Minh","Hồ Chí Minh","TPHCM","Sài Gòn"],"Vũng Tàu":["Bà Rịa - Vũng Tàu","Bà Rịa Vũng Tàu"],"Đà Lạt":["Lâm Đồng","Đà Lạt"],"Huế":["Thừa Thiên Huế","Huế"],"Đắk Lắk":["Đắc Lắc","Đắk Lắk"],"Khánh Hòa":["Khánh Hoà"],"Bình Định":["Gia Lai Bình Định"],"Miền Bắc":["Hà Nội","Miền Bắc"]};
+const aliases={"TP. Hồ Chí Minh":["TP Hồ Chí Minh","Hồ Chí Minh","TPHCM","Sài Gòn"],"Vũng Tàu":["Bà Rịa - Vũng Tàu","Bà Rịa Vũng Tàu"],"Đà Lạt":["Lâm Đồng","Đà Lạt"],"Huế":["Thừa Thiên Huế","Huế"],"Đắk Lắk":["Đắc Lắc","Đắk Lắk"],"Đắk Nông":["Đắc Nông"],"Khánh Hòa":["Khánh Hoà"],"Bình Định":["Gia Lai Bình Định"],"Miền Bắc":["Hà Nội","Miền Bắc"]};
 const allowed=[province,...(aliases[province]||[])].map(clean);
 const pick=rows=>rows.find(x=>allowed.includes(clean(x.province||x.station||x.name)));
 const dateEl=document.getElementById("ngay"),prev=document.getElementById("truoc"),next=document.getElementById("sau");

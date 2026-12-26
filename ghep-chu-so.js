@@ -1,7 +1,7 @@
 /* Ghép chữ số theo vị trí: đếm chữ số ở từng vị trí trong 50 kỳ gần nhất của một đài rồi xếp hạng số ghép. */
 (()=>{'use strict';
 const WINDOW=50,TOP=10;
-const TYPES={XC:{digits:3,label:'Xỉu chủ (3 số)'},B2:{digits:2,label:'Bao 2 số'}};
+const TYPES={XC:{digits:3,label:'3 số cuối (XC)'},B2:{digits:2,label:'Bao 2 số'}};
 // Kết quả thử trên các kỳ đã qua, chỉ dùng dữ liệu trước mỗi kỳ. MB: 11/2005–06/2024 (bộ dữ liệu công khai). MN, MT: 11/2024–12/2026.
 const REFERENCE={"MB":{"XC":{"tested":6684,"hits":315,"expected":267,"hitDraws":307},"B2":{"tested":6684,"hits":18476,"expected":18047,"hitDraws":6352}},"MN":{"XC":{"tested":1366,"hits":23,"expected":27,"hitDraws":23},"B2":{"tested":1366,"hits":2546,"expected":2459,"hitDraws":1168}},"MT":{"XC":{"tested":1167,"hits":33,"expected":23,"hitDraws":33},"B2":{"tested":1167,"hits":2092,"expected":2101,"hitDraws":985}}};
 function numbers(draw,type){

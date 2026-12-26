@@ -1,0 +1,34 @@
+name: Cập nhật trang đài mỗi tối
+on:
+  schedule:
+    - cron: '7 12 * * *' # 19:07 giờ Việt Nam, sau khi cả ba miền quay xong
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: cap-nhat-trang-dai
+jobs:
+  cap-nhat:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Ghi kết quả mới vào trang đài
+        run: node scripts/noi-dung-dai.cjs
+      - name: Kiểm tra trước khi đưa lên
+        run: node tests/seo-content.test.cjs && node tests/noi-dung-dai.test.cjs
+      - name: Lưu thay đổi và yêu cầu GitHub Pages dựng lại
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && { echo "Không có kỳ mới"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Cập nhật kết quả các trang đài"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

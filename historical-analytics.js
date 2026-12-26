@@ -69,7 +69,7 @@ function renderFocus(data){
  if(!result.total){set('FocusContext','Chưa có dữ liệu hợp lệ cho bộ lọc hiện tại.');$('FocusCards').innerHTML='<div class="focus-empty"><b>Chưa có danh sách số</b><p>Chọn miền, đài và bấm Xem số nổi bật.</p></div>';set('FocusNote','Danh sách chỉ tính bảng đủ giải; không suy ra số sắp ra từ lịch sử.');return;}
  const region=$('Region').value,station=$('Station').value,scope=$('Scope').value||'bao';
  const regionName={MN:'Miền Nam',MT:'Miền Trung',MB:'Miền Bắc',ALL:'Cả 3 miền'}[region];
- const scopeName=scope==='db'?'Đặc biệt':scope==='xc'?'G7/G6 + Đặc biệt':'Bao lô '+N+' số';
+ const scopeName=scope==='db'?'Đặc biệt':scope==='xc'?'G7/G6 + Đặc biệt':'Bao '+N+' số';
  const dateFormat=date=>date.split('-').reverse().join('/');
  $('FocusContext').innerHTML='<b>'+escapeHTML(regionName)+' · '+escapeHTML(station==='ALL'?'Tất cả '+result.stations+' đài':station)+'</b><span>'+escapeHTML(scopeName)+' · '+result.total+' kỳ đài · Đến '+dateFormat(result.latest)+'</span>';
  const denominator=mode==='overall'?result.total:result.recentTotal;
