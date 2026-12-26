@@ -354,6 +354,8 @@ body{background:#f3f3f3}.wrap{background:#fff;box-shadow:0 1px 12px #0000000a}
 }
 </style>
 <style id="live-digits-sequential-20261020">
+/* Ghi rõ ô nhảy số chỉ là hiệu ứng chờ, không phải kết quả. */
+#liveResults.live-is-drawing .live-rolling-cell::after{content:"ĐANG QUAY";display:block;font-size:10px;font-weight:700;line-height:1.3;letter-spacing:.04em;color:#7a4a00}
 /* Chỉ các ô chưa có kết quả thật mới chạy số; số đã xác nhận không bị tác động. */
 #liveResults.live-is-drawing .live-rolling-cell .live-wait-anim{
  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;

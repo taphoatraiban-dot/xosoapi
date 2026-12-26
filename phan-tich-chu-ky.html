@@ -1,8 +1,8 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phân tích chu kỳ 3 số · 4 số | Xổ Số Thần Tài</title>
 <style>body{font:15px system-ui;background:#fbf3f4;color:#252c38;margin:0}main{max-width:1050px;margin:auto;padding:16px}header{background:#a31427;color:white;padding:20px;border-radius:15px}h1{margin:0 0 7px;font-size:24px}.panel{background:white;border:1px solid #dce0e7;border-radius:14px;padding:16px;margin:14px 0}label{font-weight:650;font-size:13px;display:block;margin-bottom:5px}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}input,select,button{font:inherit;width:100%;box-sizing:border-box;padding:11px;border-radius:9px;border:1px solid #bfc7d3}button{background:#a31427;color:white;border:0;font-weight:700;cursor:pointer}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{padding:10px 8px;border-bottom:1px solid #efe1e3;text-align:left}th{background:#f8ebee}small,.muted{color:#61718c}.note{background:#fff6df;padding:12px;border-radius:9px}#status{white-space:pre-wrap}.bad{color:#b52338}a{color:#a31427}</style></head><body><main><header><h1>Thống kê chu kỳ 3 số và 4 số</h1>MN · MT · MB · Tất cả giải đủ chữ số · 60 / 180 / 365 ngày</header><p class="stat-note" role="note" style="margin:14px 0;padding:11px 14px;border:1px solid #ecd9a6;border-left:4px solid #c8931f;border-radius:8px;background:#fff9e8;color:#5c4410;font-size:14px;line-height:1.55"><b>Thống kê tham khảo.</b> Số liệu chỉ mô tả các kỳ đã quay, không phải dự đoán và không bảo đảm trúng thưởng. Mỗi kỳ quay là ngẫu nhiên. <a href="./hieu-thong-ke-xo-so.html" style="color:#8a5a00;font-weight:700">Vì sao?</a></p>
 <section class="panel"><div class="controls"><div><label>Miền</label><select id="region"><option value="ALL">Cả 3 miền</option><option>MN</option><option>MT</option><option>MB</option></select></div><div><label>Số chữ số</label><select id="digits"><option value="3">3 số</option><option value="4">4 số</option></select></div><div><label>Thời gian</label><select id="days"><option>60</option><option>180</option><option>365</option></select></div><div><label>Loại giải</label><select id="prizes"><option value="all">Tất cả giải</option><option value="db">Chỉ giải đặc biệt</option></select></div></div><p><button id="run">Tải dữ liệu và phân tích</button></p><div id="status" class="muted">Đang chuẩn bị tải dữ liệu…</div><p class="muted">Tự kết nối dữ liệu Xổ Số Thần Tài bằng khóa công khai. Không cần nhập URL hay API key.</p></section>
-<section class="panel" id="today-panel"><h2>📅 Bảng số nổi bật theo chu kỳ hôm nay: <span id="predictionDate">—</span></h2>
-<p class="muted">Tính riêng 3 số và 4 số từ dữ liệu lịch sử trước hôm nay; tự cập nhật khi đổi miền, khoảng ngày hoặc loại giải. Đây là <b>xếp hạng thống kê</b>, không phải xác suất trúng hay kết quả đã công bố.</p>
+<section class="panel" id="today-panel"><h2>📅 Bảng số nổi bật theo chu kỳ, tính cho ngày: <span id="predictionDate">—</span></h2>
+<p class="muted">Tính riêng 3 số và 4 số từ các ngày đã quay đủ giải trước ngày này; tự cập nhật khi đổi miền, khoảng ngày hoặc loại giải. Đây là <b>xếp hạng thống kê</b>, không phải xác suất trúng hay kết quả đã công bố.</p>
 <div class="controls"><div><label>Chọn bảng xếp hạng</label><select id="pickRegion"><option value="ALL">Cả 3 miền</option><option value="MN">Miền Nam</option><option value="MT">Miền Trung</option><option value="MB">Miền Bắc</option></select></div><div><label>Số lượng mỗi bảng</label><select id="pickCount"><option>10</option><option>20</option><option>30</option></select></div></div>
 <h3>3 chữ số</h3><div class="scroll"><table><thead><tr><th>STT</th><th>Số</th><th>Ngày xuất hiện</th><th>Lượt ra</th><th>Ngày gần nhất</th><th>Khoảng cách (ngày)</th><th>Chu kỳ trung vị</th></tr></thead><tbody id="suggest3"></tbody></table></div>
 <h3>4 chữ số</h3><div class="scroll"><table><thead><tr><th>STT</th><th>Số</th><th>Ngày xuất hiện</th><th>Lượt ra</th><th>Ngày gần nhất</th><th>Khoảng cách (ngày)</th><th>Chu kỳ trung vị</th></tr></thead><tbody id="suggest4"></tbody></table></div>
@@ -12,7 +12,7 @@
 <section class="panel"><h2>3. Thống kê theo thứ và theo miền</h2><div class="scroll"><table><thead><tr><th>Miền</th><th>Thứ</th><th>Ngày có dữ liệu</th><th>Lượt số</th><th>Lượt/ngày</th></tr></thead><tbody id="weekdays"></tbody></table></div></section>
 <section class="panel"><h2>4. Top số thường xuất hiện</h2><div class="scroll"><table><thead><tr><th>Số</th><th>Số lần</th><th>Số ngày xuất hiện</th><th>Ngày gần nhất</th></tr></thead><tbody id="top"></tbody></table></div></section>
 <section class="panel"><h2>5. Kiểm tra độ đầy đủ</h2><div id="coverage" class="muted">Chưa có dữ liệu.</div><p class="note">Không thể suy ra kỳ tới sẽ ra số nào từ các chu kỳ quá khứ. Dữ liệu thiếu ngày hoặc thiếu giải làm thay đổi thống kê. Tỷ lệ theo thứ và miền phải xét số đài, số giải khác nhau.</p></section>
-</main><script>
+</main><script src="./stats-data.js?v=4"></script><script>
 (()=>{'use strict';const $=id=>document.getElementById(id), regions=['MN','MT','MB'];
 const iso=d=>d.toISOString().slice(0,10), fmt=n=>Number(n).toLocaleString('vi-VN'),pct=n=>(100*n).toFixed(2)+'%';
 const bins=[['1–3 ngày',1,3],['4–7 ngày',4,7],['8–14 ngày',8,14],['15–30 ngày',15,30],['Trên 30 ngày',31,Infinity]];
@@ -38,24 +38,29 @@ function signatures(n){
 const names={unique:'Các chữ số khác nhau',repeat:'Có chữ số lặp',allSame:'Tất cả chữ số giống nhau',pair:'Có ít nhất một cặp trùng',twoPairs:'Hai cặp trùng (AABB)',triple:'Có ít nhất ba chữ số trùng',pal:'Đối xứng',ascending:'Tăng liên tiếp',descending:'Giảm liên tiếp'};
 function rowHtml(cells){return '<tr>'+cells.map(c=>'<td>'+String(c)+'</td>').join('')+'</tr>'}
 function set(id,rows){$(id).innerHTML=rows.length?rows.join(''):'<tr><td colspan="5">Không có dữ liệu phù hợp.</td></tr>'}
+// Đổi bộ lọc khi đang tải: chỉ lượt mới nhất được ghi ra màn hình.
+let loadSeq=0;
 async function load(){
- $('run').disabled=true;$('status').className='muted';
+ const seq=++loadSeq;$('run').disabled=true;$('status').className='muted';
  try{
  const base='https://zigpqddlhvjbjrwhfhaa.supabase.co',key='sb_publishable_U8VKihgNe0M7ff5KHB3Mvg_04ifZ7ni';
  const days=+$('days').value,digits=+$('digits').value,onlyDb=$('prizes').value==='db';
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
- const to=new Date(today+'T12:00:00Z'),from=new Date(to);from.setUTCDate(from.getUTCDate()-days);
- $('predictionDate').textContent=today.split('-').reverse().join('/');
  const wanted=$('region').value==='ALL'?regions:[$('region').value],rows=[];
+ // target là ngày kế tiếp ngày cuối đã đủ giải; mọi phép tính chỉ dùng các ngày trước target.
+ const last=await XosoStats.lastDay(wanted,today);if(seq!==loadSeq)return;
+ const target=new Date(last+'T12:00:00Z');target.setUTCDate(target.getUTCDate()+1);
+ const next=iso(target),from=new Date(target);from.setUTCDate(from.getUTCDate()-days);
+ $('predictionDate').textContent=next.split('-').reverse().join('/');
  for(const r of wanted){let offset=0;
  while(true){$('status').textContent=`Đang tải ${r}, từ ${iso(from)}… ${rows.length} bản ghi`;
  const url=new URL(base+'/rest/v1/lottery_results');
  url.searchParams.set('select','region,draw_date,data');url.searchParams.set('region','eq.'+r);
- url.searchParams.set('draw_date','gte.'+iso(from));url.searchParams.append('draw_date','lt.'+today);url.searchParams.set('order','draw_date.asc');url.searchParams.set('limit','1000');url.searchParams.set('offset',String(offset));
+ url.searchParams.set('draw_date','gte.'+iso(from));url.searchParams.append('draw_date','lt.'+next);url.searchParams.set('order','draw_date.asc');url.searchParams.set('limit','1000');url.searchParams.set('offset',String(offset));
  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),25000);
  let res;try{res=await fetch(url,{headers:{apikey:key,Accept:'application/json'},signal:ctrl.signal})}finally{clearTimeout(timeout)}
  if(!res.ok)throw Error(`Supabase HTTP ${res.status}: ${(await res.text()).slice(0,200)}`);
- const batch=await res.json();if(!Array.isArray(batch))throw Error('Dữ liệu không phải danh sách.');
+ const batch=await res.json();if(seq!==loadSeq)return;if(!Array.isArray(batch))throw Error('Dữ liệu không phải danh sách.');
  rows.push(...batch);if(batch.length<1000)break;offset+=batch.length;if(offset>30000)throw Error('Dữ liệu quá lớn, hãy chọn thời gian ngắn hơn.');
  }}
  const records=[], dates={};
@@ -85,10 +90,10 @@ async function load(){
  const wnames=['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
  set('weekdays',[...week].sort((a,b)=>a[0].localeCompare(b[0])).map(([k,v])=>rowHtml([k.split('|')[0],wnames[+k.split('|')[1]],v.dates.size,fmt(v.count),(v.count/v.dates.size).toFixed(1)])));
  set('top',[...byNumber].sort((a,b)=>b[1].count-a[1].count||a[0].localeCompare(b[0])).slice(0,30).map(([n,v])=>rowHtml([n,fmt(v.count),v.dates.size,v.last])));
- renderSuggestions(records,today);
+ renderSuggestions(records,next);
  $('coverage').innerHTML='Bản ghi: <b>'+fmt(rows.length)+'</b> · Lượt số hợp lệ: <b>'+fmt(count)+'</b> · '+wanted.map(r=>r+': '+(dates[r]?.size||0)+' ngày có dữ liệu').join(' · ')+'.<p>Chỉ tính những ngày có bản ghi; chưa xác minh từng bản ghi đã có đủ giải.</p>';
  $('status').textContent=`Đã phân tích ${fmt(count)} lượt số từ ${fmt(rows.length)} bản ghi.`;
- }catch(e){$('suggestStatus').textContent='Không thể tính bảng xếp hạng vì dữ liệu chưa tải được.';$('status').className='bad';$('status').textContent='LỖI: '+e.message}finally{$('run').disabled=false}
+ }catch(e){if(seq!==loadSeq)return;$('suggestStatus').textContent='Không thể tính bảng xếp hạng vì dữ liệu chưa tải được.';$('status').className='bad';$('status').textContent='LỖI: '+e.message}finally{if(seq===loadSeq)$('run').disabled=false}
 }
 function renderSuggestions(records,today){
  const selected=$('region').value==='ALL'?$('pickRegion').value:$('region').value,limit=+$('pickCount').value;
@@ -97,7 +102,7 @@ function renderSuggestions(records,today){
  for(const digits of [3,4]){
   const groups=new Map();
   for(const row of applicable){
-   // Đếm riêng từng số, từng ngày; không dùng kết quả hôm nay để tránh nhìn trước.
+   // Đếm riêng từng số, từng ngày; không dùng kết quả của ngày đang tính để tránh nhìn trước.
    const nums=row.rawNums.filter(n=>n.length>=digits).map(n=>n.slice(-digits));
    for(const n of nums){if(!groups.has(n))groups.set(n,{dates:new Set(),hits:0});const x=groups.get(n);x.dates.add(row.date);x.hits++}
   }
