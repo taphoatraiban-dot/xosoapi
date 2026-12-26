@@ -1,0 +1,17 @@
+const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), assert = require('node:assert/strict');
+const c = {}; c.globalThis = c; vm.createContext(c);
+vm.runInContext(fs.readFileSync(path.resolve(__dirname, '../bon-so.js'), 'utf8'), c);
+const B = c.BonSo;
+const mn = (date, db, g5 = '1111') => ({ region: 'MN', province: 'A', date, prizes: { db: [db], g1: ['20001'], g2: ['20002'], g3: ['20003', '20004'], g4: ['20005', '20006', '20007', '20008', '20009', '20010', '20011'], g5: [g5], g6: ['3001', '3002', '3003'], g7: ['123'], g8: ['45'] } });
+const a = mn('2026-12-19', '990378'), b = mn('2026-12-26', '110378', '0378');
+assert.equal(B.numbers(a).length, 16); assert.ok(B.complete(a));
+assert.ok(!B.complete({ ...a, prizes: { ...a.prizes, db: [] } }), 'bỏ kỳ thiếu giải');
+const { map, slots } = B.count([a, b]);
+assert.equal(slots, 32); assert.equal(map.get('0378').length, 3, 'hai lần trong một kỳ tính là hai');
+assert.ok(!map.has('123') && !map.has('378'), 'không lấy giải dưới 4 chữ số');
+const top = B.rank(map);
+assert.equal(top[0].s, '0378'); assert.equal(top[0].list[0].date, '2026-12-26');
+assert.equal(B.chance(100, 0), 10000);
+assert.ok(Math.abs(B.chance(10000, 1) - 6321.4) < 0.5 && Math.abs(B.chance(10000, 2) - 2642) < 1);
+assert.equal(B.reorders('0378').length, 23); assert.equal([...B.reorders('1122')].join(), '1212,1221,2112,2121,2211'); assert.equal(B.reorders('5555').length, 0);
+console.log('four-digit checks OK');
