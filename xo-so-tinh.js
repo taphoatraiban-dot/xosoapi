@@ -19,7 +19,9 @@ history.replaceState(null,"",location.pathname+(date===today?"":"?date="+date));
 root.textContent="Đang tải kết quả ngày "+date+"…";next.disabled=date>=today;
 const url="https://zigpqddlhvjbjrwhfhaa.supabase.co/functions/v1/xoso-public?region="+encodeURIComponent(region)+"&date="+encodeURIComponent(date);
 try{const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw Error("Máy chủ trả lỗi "+response.status);
-const payload=await response.json();if(!payload.success)throw Error(payload.error||"Không đọc được dữ liệu");
+const payload=await response.json();// API trả success:false kèm count:0 khi ngày này chưa quay: đó không phải lỗi tải dữ liệu.
+const empty=!payload.error&&payload.count===0&&Array.isArray(payload.data)&&!payload.data.length;
+if(!payload.success&&!empty)throw Error(payload.error||"Không đọc được dữ liệu");
 let rows=payload.data;for(let i=0;i<4&&!Array.isArray(rows);i++)rows=rows?.data;
 if(!Array.isArray(rows))throw Error("Định dạng kết quả không hợp lệ");
 const draw=pick(rows);if(!draw){root.textContent="Chưa có kết quả của đài "+province+" trong ngày "+date+". Bạn có thể chọn ngày khác.";return}
