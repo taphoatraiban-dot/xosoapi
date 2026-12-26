@@ -62,7 +62,7 @@ async function load(){
  $r('reload').disabled=true;
  try{
  const u=new URL(API);u.searchParams.set('select','region,draw_date,data');u.searchParams.set('region','eq.'+reg);
- u.searchParams.set('draw_date','gte.'+start);u.searchParams.set('draw_date','lte.'+end);u.searchParams.set('order','draw_date.desc');u.searchParams.set('limit','10000');
+ u.searchParams.set('draw_date','gte.'+start);u.searchParams.append('draw_date','lte.'+end);u.searchParams.set('order','draw_date.desc');u.searchParams.set('limit','10000');
  const res=await fetch(u,{headers:{apikey:KEY,Accept:'application/json'},cache:'no-store'});
  if(!res.ok)throw new Error('HTTP '+res.status);
  let temp=[];for(const x of await res.json())temp.push(...extractDraws(x.data,reg,x.draw_date));

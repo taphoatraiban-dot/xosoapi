@@ -51,7 +51,7 @@ async function load(){
  while(true){$('status').textContent=`Đang tải ${r}, từ ${iso(from)}… ${rows.length} bản ghi`;
  const url=new URL(base+'/rest/v1/lottery_results');
  url.searchParams.set('select','region,draw_date,data');url.searchParams.set('region','eq.'+r);
- url.searchParams.set('draw_date','gte.'+iso(from));url.searchParams.set('draw_date','lt.'+today);url.searchParams.set('order','draw_date.asc');url.searchParams.set('limit','1000');url.searchParams.set('offset',String(offset));
+ url.searchParams.set('draw_date','gte.'+iso(from));url.searchParams.append('draw_date','lt.'+today);url.searchParams.set('order','draw_date.asc');url.searchParams.set('limit','1000');url.searchParams.set('offset',String(offset));
  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),25000);
  let res;try{res=await fetch(url,{headers:{apikey:key,Accept:'application/json'},signal:ctrl.signal})}finally{clearTimeout(timeout)}
  if(!res.ok)throw Error(`Supabase HTTP ${res.status}: ${(await res.text()).slice(0,200)}`);
