@@ -8,7 +8,7 @@ const localDay=(d=new Date())=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDat
 const minusDays=(d,n)=>{let x=new Date(d+'T12:00:00');x.setDate(x.getDate()-n);return localDay(x)};
 const getKey=()=>($('apiKey')?.value||sessionStorage.getItem('lottery_public_key')||'').trim();
 const getBase=()=>($('base')?.value||BASE).replace(/\/+$/,'');
-const status=(s,error=false)=>{if($('status')){$('status').textContent=s;$('status').style.color=error?'#ff9292':'#a8c5df'}};
+const status=(s,error=false)=>{if($('status')){$('status').textContent=s;$('status').style.color=error?'#b91c1c':'#475569'}};
 // Only recognized prize keys. Avoid treating province names, dates or metadata as prize values.
 const prizeKeys={db:6,g1:5,g2:5,g3:5,g4:5,g5:4,g6:4,g7:3,g8:2};
 function extractDraws(value,region,date){

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Thống kê lịch sử riêng giải 6 và giải đặc biệt xổ số Hà Nội, có tần suất số đầy đủ và các đuôi 2–3 số.">
-<title>Thống kê Hà Nội G6 và Đặc biệt | XOSOAPI</title>
+<title>Thống kê Hà Nội G6 và Đặc biệt | Xổ Số Thần Tài</title>
 <style>
 :root{color-scheme:light;--red:#a9142c;--ink:#172033;--muted:#606879;--line:#e2e6ed;--panel:#fff;--bg:#f5f6fa;--green:#117346}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -18,7 +18,7 @@ h1{font-size:clamp(23px,4vw,32px);line-height:1.25;margin:8px 0}h2{font-size:21p
 </style>
 </head>
 <body>
-<header><a href="./index.html">← XOSOAPI · Trang chủ</a></header>
+<header><a href="./index.html">← Xổ Số Thần Tài · Trang chủ</a></header>
 <main>
  <section class="card">
   <h1>Thống kê xổ số Hà Nội: G6 &amp; Đặc biệt</h1>
@@ -51,7 +51,7 @@ function render(draws,invalid,from,to){const g6=draws.flatMap(d=>d.g6.map(value=
  table(['Đuôi 3 số','Số lần','Lần gần nhất'],rank(db.map(x=>({...x,value:x.value.slice(-3)})),'tail'),$('dbTail3'));
  table(['Đuôi 2 số','Số lần','Lần gần nhất'],rank(db.map(x=>({...x,value:x.value.slice(-2)})),'tail'),$('dbTail2'));
  digitTable(g6,3,$('g6Digits'));digitTable(db,5,$('dbDigits'))}
-async function load(){const btn=$('load'),days=Number($('days').value),to=today(),from=shift(to,-(days-1));btn.disabled=true;$('status').textContent='Đang tải kết quả Hà Nội...';$('quality').textContent='';try{const u=new URL(API+'/rest/v1/lottery_results');for(const [k,v] of Object.entries({select:'draw_date,data',region:'eq.MB',draw_date:'gte.'+from,order:'draw_date.desc',limit:'500'}))u.searchParams.set(k,v);u.searchParams.append('draw_date','lte.'+to);const res=await fetch(u,{headers:{apikey:KEY,Accept:'application/json'},cache:'no-store'});if(!res.ok)throw Error('Máy chủ trả HTTP '+res.status);const rows=await res.json();if(!Array.isArray(rows))throw Error('Dữ liệu trả về không đúng định dạng');const valid=[],invalid=[];const rowDates=new Set(rows.map(row=>row.draw_date));for(const row of rows){const d=validDraw(row);if(d)valid.push(d);else invalid.push(row.draw_date)}for(let day=from;day<=to;day=shift(day,1))if(!rowDates.has(day))invalid.push(day);valid.sort((a,b)=>a.date.localeCompare(b.date));render(valid,[...new Set(invalid)],from,to);$('status').textContent='Đã thống kê '+valid.length+' kỳ Hà Nội hợp lệ trong '+days+' ngày. Nguồn: dữ liệu kết quả lưu tại XOSOAPI.'}catch(e){$('status').textContent='Không tải được dữ liệu: '+(e.message||e)}finally{btn.disabled=false}}
+async function load(){const btn=$('load'),days=Number($('days').value),to=today(),from=shift(to,-(days-1));btn.disabled=true;$('status').textContent='Đang tải kết quả Hà Nội...';$('quality').textContent='';try{const u=new URL(API+'/rest/v1/lottery_results');for(const [k,v] of Object.entries({select:'draw_date,data',region:'eq.MB',draw_date:'gte.'+from,order:'draw_date.desc',limit:'500'}))u.searchParams.set(k,v);u.searchParams.append('draw_date','lte.'+to);const res=await fetch(u,{headers:{apikey:KEY,Accept:'application/json'},cache:'no-store'});if(!res.ok)throw Error('Máy chủ trả HTTP '+res.status);const rows=await res.json();if(!Array.isArray(rows))throw Error('Dữ liệu trả về không đúng định dạng');const valid=[],invalid=[];const rowDates=new Set(rows.map(row=>row.draw_date));for(const row of rows){const d=validDraw(row);if(d)valid.push(d);else invalid.push(row.draw_date)}for(let day=from;day<=to;day=shift(day,1))if(!rowDates.has(day))invalid.push(day);valid.sort((a,b)=>a.date.localeCompare(b.date));render(valid,[...new Set(invalid)],from,to);$('status').textContent='Đã thống kê '+valid.length+' kỳ Hà Nội hợp lệ trong '+days+' ngày. Nguồn: dữ liệu kết quả lưu tại Xổ Số Thần Tài.'}catch(e){$('status').textContent='Không tải được dữ liệu: '+(e.message||e)}finally{btn.disabled=false}}
 $('load').addEventListener('click',load);load();
 </script>
 </body>

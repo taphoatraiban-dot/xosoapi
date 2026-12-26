@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "XOSOAPI - Kết quả xổ số 3 miền",
-  "short_name": "XOSOAPI",
+  "name": "Xổ Số Thần Tài - Kết quả 3 miền",
+  "short_name": "Xổ Số Thần Tài",
   "description": "Tra cứu kết quả xổ số Miền Nam, Miền Trung, Miền Bắc",
   "start_url": "./index.html",
   "scope": "./",
