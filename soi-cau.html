@@ -23,13 +23,13 @@
 
 .db-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0}.db-tabs button{padding:10px 3px!important;background:#fff!important;color:#a9152b!important;border:1px solid #e6bbc3!important;font-size:13px!important;font-weight:750}.db-tabs button.selected{background:#b7192d!important;color:#fff!important}.db-inputs{display:flex;align-items:end;flex-wrap:wrap;gap:9px;padding:12px;background:#fff6f7;border:1px solid #f0d0d6;border-radius:12px}.db-inputs label{margin:0}.db-inputs input{width:90px!important;font-size:19px!important;font-weight:750;text-align:center}.db-inputs button{padding:12px!important}.db-headline{background:#fff2cf;border-radius:9px;padding:12px;text-align:center;font-weight:750;margin:12px 0}.db-number{color:#b7192d;font-weight:900}.db-summary{font-size:13px;color:#59677b;margin:8px 0}.db-next{font-weight:800;color:#123ca0}.db-table .stats-table{min-width:520px}.db-table td:nth-child(2),.db-table td:nth-child(3){font-weight:800}.db-table td:nth-child(2) .db-tail,.db-table td:nth-child(3) .db-tail{color:#bd1830}
 </style></head><body><main>
-<header><a href="./dashboard.html">← Dashboard</a><h1>🎯 Phương pháp soi cầu</h1><small>12 phương pháp · thống kê 2 số · đối chiếu lịch sử, không cam kết dự đoán</small></header><p class="stat-note" role="note" style="margin:14px 0;padding:11px 14px;border:1px solid #ecd9a6;border-left:4px solid #c8931f;border-radius:8px;background:#fff9e8;color:#5c4410;font-size:14px;line-height:1.55"><b>Thống kê tham khảo.</b> Số liệu chỉ mô tả các kỳ đã quay, không phải dự đoán và không bảo đảm trúng thưởng. Mỗi kỳ quay là ngẫu nhiên. <a href="./hieu-thong-ke-xo-so.html" style="color:#8a5a00;font-weight:700">Vì sao?</a></p>
+<header><a href="./dashboard.html">← Dashboard</a><h1>🎯 Phương pháp soi cầu</h1><small>13 phương pháp · thống kê 2 số, 3 số · đối chiếu lịch sử, không cam kết dự đoán</small></header><p class="stat-note" role="note" style="margin:14px 0;padding:11px 14px;border:1px solid #ecd9a6;border-left:4px solid #c8931f;border-radius:8px;background:#fff9e8;color:#5c4410;font-size:14px;line-height:1.55"><b>Thống kê tham khảo.</b> Số liệu chỉ mô tả các kỳ đã quay, không phải dự đoán và không bảo đảm trúng thưởng. Mỗi kỳ quay là ngẫu nhiên. <a href="./hieu-thong-ke-xo-so.html" style="color:#8a5a00;font-weight:700">Vì sao?</a></p>
 <section class="panel"><h2>Bộ lọc dữ liệu</h2><div class="flex"><div><label>Miền</label><select id="region"><option value="MB">Miền Bắc</option><option value="MN">Miền Nam</option><option value="MT">Miền Trung</option></select></div><div><label>Đài</label><select id="province"><option value="">Toàn miền</option></select></div><div><label>Thứ</label><select id="weekday"><option value="">Tất cả các thứ</option><option value="1">Thứ Hai</option><option value="2">Thứ Ba</option><option value="3">Thứ Tư</option><option value="4">Thứ Năm</option><option value="5">Thứ Sáu</option><option value="6">Thứ Bảy</option><option value="0">Chủ nhật</option></select></div><div><label>Thời gian</label><select id="days"><option value="7">7 ngày</option><option value="30">30 ngày</option><option value="60">60 ngày</option><option value="90">90 ngày</option><option value="180">180 ngày</option><option value="365" selected>365 ngày</option></select></div></div><details><summary style="margin:12px 0;cursor:pointer">Cài đặt kết nối (khi cần)</summary><label>Supabase URL</label><input id="base" value="https://zigpqddlhvjbjrwhfhaa.supabase.co"><label>Publishable / anon key</label><input id="apiKey" type="text" value="sb_publishable_U8VKihgNe0M7ff5KHB3Mvg_04ifZ7ni" autocomplete="off" readonly><small>Khóa publishable công khai, tự điền. Không dùng service_role.</small></details><p id="status" aria-live="polite">Đang chuẩn bị dữ liệu tự động…</p><button id="load" type="button" hidden>↻ Tải lại dữ liệu</button></section>
 <div class="compact-info">Có dữ liệu: <b id="daysCount">–</b> ngày <span id="drawCount" hidden></span><span id="stationCount" hidden></span> <span class="subnote">· Chỉ thống kê kỳ đã có kết quả</span></div>
 <section class="panel"><div class="mode-tabs"><button id="tabSoi" type="button" class="selected">🎯 SOI CẦU</button><button id="tabStats" type="button">📊 THỐNG KÊ</button></div><div id="soiArea"><h2>Phương pháp soi cầu</h2><div id="methods" class="methods"></div><h2 id="methodTitle" style="margin-top:22px">Bạch thủ lô</h2><div id="result">Bấm Tải dữ liệu để bắt đầu.</div></div><div id="statsArea" hidden><h2>Thống kê xổ số</h2><div id="statsMethods" class="methods"></div><h3 id="statsTitle"></h3><div id="statsResult">Bấm Tải dữ liệu để bắt đầu.</div></div></section>
-</main><script src="./stats-data.js?v=3"></script><script src="./common.js?v=3"></script><script>
+</main><script src="./stats-data.js?v=3"></script><script src="./common.js?v=3"></script><script src="./ghep-chu-so.js?v=1"></script><script>
 'use strict';
-const names=['🎯 Bạch Thủ Lô','👥 Song Thủ Lô','🔗 Lô Xiên 2','🔗 Lô Xiên 3','⭐ Đề Đặc Biệt','🎯 Dàn Đề 10–36 Số','🔁 Cầu 2 Nháy','🔥 Cầu 3 Nháy','🔺 Cầu Tam Giác Pascal','⛔ Loại Bạch Thủ','📈 Cầu Đang Chạy','🧪 Kiểm Chứng Top 10'];
+const names=['🎯 Bạch Thủ Lô','👥 Song Thủ Lô','🔗 Lô Xiên 2','🔗 Lô Xiên 3','⭐ Đề Đặc Biệt','🎯 Dàn Đề 10–36 Số','🔁 Cầu 2 Nháy','🔥 Cầu 3 Nháy','🔺 Cầu Tam Giác Pascal','⛔ Loại Bạch Thủ','📈 Cầu Đang Chạy','🧪 Kiểm Chứng Top 10','🧮 Ghép Chữ Số Theo Vị Trí'];
 let history=[],active=0,loaded=false;
 const fmtN=n=>String(n).padStart(2,'0');
 const rank=(vals)=>{let c=Array(100).fill(0);vals.forEach(v=>{let n=Number(v);if(/^\d{2}$/.test(String(v))&&n>=0&&n<100)c[n]++});return c.map((count,n)=>({s:fmtN(n),count})).sort((a,b)=>b.count-a.count||a.s.localeCompare(b.s))};
@@ -37,6 +37,29 @@ const hits=(r)=>twoDigits(r);
 const draws=()=>getSelected(history,$('region').value,$('province').value).filter(r=>r.date>=minusDays(localDay(),Number($('days').value)-1)).filter(r=>!$('weekday').value||new Date(r.date+'T12:00:00').getDay()===Number($('weekday').value));
 const htmlList=(a,limit=15)=>'<div>'+a.slice(0,limit).map(x=>'<span class="pill"><b>'+esc(x.s)+'</b> · '+x.count+' lần</span>').join('')+'</div>';
 const box=(title,content)=>'<div class="resultbox"><b>'+title+'</b><div style="margin-top:9px">'+content+'</div></div>';
+const vn=(x,d=0)=>x.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+// Dùng 50 kỳ liền nhau của một đài, không theo bộ lọc thứ và thời gian.
+function renderGhep(){
+ const G=GhepChuSo,reg=$('region').value,prov=$('province').value,regionLabel=$('region').selectedOptions[0].textContent;
+ if(reg!=='MB'&&!prov)return '<p class="warn">Hãy chọn một đài ở Bộ lọc phía trên. Cách này tính riêng cho từng đài.</p>';
+ const list=getSelected(history,reg,prov).filter(G.complete).sort((a,b)=>a.date.localeCompare(b.date));
+ if(list.length<G.WINDOW)return '<p class="warn">Mới có '+list.length+' kỳ đủ giải, cần ít nhất '+G.WINDOW+' kỳ. Hãy chọn Thời gian 365 ngày.</p>';
+ const used=list.slice(-G.WINDOW);
+ let out='<p class="note">Đếm chữ số ở từng vị trí trong '+G.WINDOW+' kỳ gần nhất ('+esc(fmt(used[0].date))+' – '+esc(fmt(used.at(-1).date))+'), rồi ghép các chữ số ra nhiều thành số. Không dùng bộ lọc Thứ.</p>';
+ for(const type of ['XC','B2']){
+  const t=G.TYPES[type],k=G.rank(list,type),ref=G.REFERENCE[reg][type],b=G.backtest(list,type);
+  const labels=t.digits===3?['Trăm','Chục','Đơn vị']:['Chục','Đơn vị'];
+  const row=(name,x)=>'<div style="padding:9px 0;border-top:1px solid #f0d0d6;font-size:14px">'+esc(name)+'<br><b>Tỷ lệ '+vn(x.hits/x.expected,2)+'</b>'+(x.expected<100?' · mẫu ít, chưa đáng tin':'')+'<br><small>Trúng '+vn(x.hits)+' lần, chọn bừa khoảng '+vn(x.expected,Number.isInteger(x.expected)||x.expected>=100?0:1)+' lần, trong '+vn(x.tested)+' kỳ</small></div>';
+  const rows=[row(regionLabel+(reg==='MB'?' (11/2005 – 6/2024)':', mọi đài (11/2024 – 12/2026)'),ref)];
+  if(b.tested>=100)rows.push(row('Dữ liệu đang tải',b));
+  const miss=ref.tested-ref.hitDraws;
+  out+=box(t.label+' · 10 số xếp đầu','<div>'+k.numbers.map(x=>'<span class="pill"><b>'+esc(x)+'</b></span>').join('')+'</div>'
+   +'<p class="note">Chữ số ra nhiều: '+k.positions.map((p,i)=>labels[i]+' '+p.slice(0,3).map(x=>x.digit+' ('+x.count+')').join(', ')).join(' · ')+'</p>'
+   +'<b>Thử trên các kỳ đã qua</b>'+rows.join('')
+   +'<p class="note">Khi thử, cả 10 số đều trượt ở <b>'+vn(miss)+'/'+vn(ref.tested)+' kỳ ('+vn(100*miss/ref.tested,1)+'%)</b>.</p>');
+ }
+ return out+'<p class="note">Tỷ lệ 1,00 là ngang chọn bừa. Phần hơn nếu có rất nhỏ, có năm và có miền còn thấp hơn chọn bừa. Đây là thống kê tham khảo, không phải số nên mua và không bảo đảm trúng.</p>';
+}
 function render(){
   $('methodTitle').textContent=names[active].replace(/^[^ ]+ /,'');
   [...$('methods').children].forEach((b,i)=>b.classList.toggle('active',i===active));
@@ -56,6 +79,7 @@ function render(){
   if(active===8){let s=special.sort((a,b)=>b.date.localeCompare(a.date)).slice(0,2);if(s.length<2)out='<p class="warn">Cần tối thiểu 2 kỳ đặc biệt.</p>';else{let digits=(s[0].s+s[1].s).split('').map(Number);let rows=[digits];while(rows.at(-1).length>1){let prev=rows.at(-1),next=[];for(let i=0;i<prev.length-1;i++)next.push((prev[i]+prev[i+1])%10);rows.push(next)}out=box('Tam giác Pascal (minh họa phép cộng modulo 10)',rows.map(x=>'<div class="num">'+x.join(' ')+'</div>').join(''))+'<p class="note">Cách dựng này mang tính minh họa toán học; không có bằng chứng giúp dự đoán xổ số.</p>'}}
   if(active===9){let lowest=[...ranks].sort((a,b)=>a.count-b.count||a.s.localeCompare(b.s));out=box('Các số ít xuất hiện nhất',htmlList(lowest,15))+note}
   if(active===10){let streak=[];for(let s=0;s<100;s++){let key=fmtN(s),run=0;for(let i=days.length-1;i>=0;i--){let found=ds.some(x=>x.date===days[i]&&hits(x).includes(key));if(!found)break;run++}if(run)streak.push({s:key,count:run})}streak.sort((a,b)=>b.count-a.count);out=box('Số xuất hiện liên tiếp qua các ngày có kết quả gần nhất',htmlList(streak,15))+note}
+  if(active===12)out=renderGhep();
   if(active===11){let earlier=ds.filter(x=>!recent.includes(x.date)).flatMap(hits),train=rank(earlier),test=recentRows.flatMap(hits),set=new Set(test);let top=train.slice(0,10);let found=top.filter(x=>set.has(x.s));out=box('Kiểm chứng đơn giản: Top 10 giai đoạn trước',htmlList(top,10))+box('Số có xuất hiện trong 7 ngày có dữ liệu gần nhất',found.length+'/10 số · '+found.map(x=>x.s).join(', '))+'<p class="note">Chỉ là kiểm tra ngoài mẫu sơ bộ, không phải dự đoán. Chưa có đủ dữ liệu để xác nhận hiệu quả.</p>'}
   $('result').innerHTML=out;
 }
