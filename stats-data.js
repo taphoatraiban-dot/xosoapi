@@ -33,5 +33,23 @@ function draws(rows){
  for(const row of rows){if(counts[row.region]&&/^\d{4}-\d{2}-\d{2}$/.test(row.draw_date))visit(row.data,row)}
  return [...map.values()].map(({signature,...row})=>row);
 }
-globalThis.XosoStats={draws,station};
+// Ngày cuối được tính: hôm nay nếu mọi đài đã quay đủ giải, nếu không thì hôm qua.
+// Đài phải quay hôm nay lấy theo đúng thứ này tuần trước; lỗi mạng hoặc nghi ngờ thì dùng hôm qua.
+const API='https://zigpqddlhvjbjrwhfhaa.supabase.co/rest/v1/lottery_results',KEY='sb_publishable_U8VKihgNe0M7ff5KHB3Mvg_04ifZ7ni';
+const back=(day,n)=>{const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-n);return d.toISOString().slice(0,10)};
+function dayDone(rows,region,today){
+ const on=day=>new Set(draws(rows.filter(r=>r.region===region&&r.draw_date===day)).map(d=>key(d.data.province)));
+ const now=on(today),before=on(back(today,7));
+ return before.size>0&&[...before].every(s=>now.has(s));
+}
+async function lastDay(regions,today){
+ const yesterday=back(today,1);
+ try{
+  const url=new URL(API);url.searchParams.set('select','region,draw_date,data');url.searchParams.set('region','in.('+regions.join(',')+')');url.searchParams.set('draw_date','in.('+back(today,7)+','+today+')');
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);let rows;
+  try{const res=await fetch(url,{headers:{apikey:KEY,Accept:'application/json'},signal:ctl.signal,cache:'no-store'});if(!res.ok)return yesterday;rows=await res.json()}finally{clearTimeout(timer)}
+  return Array.isArray(rows)&&regions.every(r=>dayDone(rows,r,today))?today:yesterday;
+ }catch(_){return yesterday}
+}
+globalThis.XosoStats={draws,station,dayDone,lastDay};
 })();

@@ -1,0 +1,20 @@
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const c={URL,AbortController,setTimeout,clearTimeout};c.globalThis=c;vm.createContext(c);
+vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../stats-data.js'),'utf8'),c);
+const counts={db:[1,6],g1:[1,5],g2:[1,5],g3:[2,5],g4:[7,5],g5:[1,4],g6:[3,4],g7:[1,3],g8:[1,2]};
+const board=(province,ok=true)=>({province,prizes:Object.fromEntries(Object.entries(counts).map(([k,[n,w]])=>[k,Array.from({length:ok||k!=='db'?n:0},(_,i)=>String(i+1).padStart(w,'0'))]))});
+const row=(draw_date,...data)=>({region:'MN',draw_date,data});
+const T='2026-12-26',W='2026-12-19',Y='2026-12-25',S=c.XosoStats;
+const last=async(rows,regions=['MN'])=>{c.fetch=async()=>({ok:true,json:async()=>rows});return S.lastDay(regions,T)};
+(async()=>{
+ assert.equal(await last([row(W,board('A'),board('TP HCM')),row(T,board('A'),board('TP Hồ Chí Minh'))]),T,'đủ mọi đài, tên khác nhau');
+ assert.equal(await last([row(W,board('A'),board('B')),row(T,board('A'))]),Y,'thiếu một đài');
+ assert.equal(await last([row(W,board('A'),board('B')),row(T,board('A'),board('B',false))]),Y,'đang quay dở');
+ assert.equal(await last([row(W,board('A'))]),Y,'chưa quay');
+ assert.equal(await last([row(T,board('A'))]),Y,'không có tuần trước để so');
+ assert.equal(await last([row(W,board('A')),row(T,board('A'))],['MN','MB']),Y,'một miền chưa xong');
+ c.fetch=async()=>{throw Error('mất mạng')};assert.equal(await S.lastDay(['MN'],T),Y);
+ c.fetch=async()=>({ok:false});assert.equal(await S.lastDay(['MN'],T),Y);
+ for(const f of['thong-ke-2-so.html','thong-ke-2-3-4-so.html','phan-tich-chu-ky.html','historical-analytics.js'])assert.ok(fs.readFileSync(path.resolve(__dirname,'..',f),'utf8').includes('XosoStats.lastDay('),f);
+ console.log('last complete day checks OK');
+})().catch(e=>{console.error(e);process.exitCode=1});

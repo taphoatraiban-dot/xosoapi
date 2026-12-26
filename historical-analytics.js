@@ -137,7 +137,9 @@ function render(data,from,to){renderFocus(data);
 }
 async function run(){if($('Run').disabled)return;$('Run').disabled=true;
  const requestGeneration=generation;try{set('Status','Đang tải dữ liệu 365 ngày hoặc khoảng đã chọn…');const region=$('Region').value,span=Number($('Days').value)||60;
-  const to=$('To').value||shift(today(),-1);if(to>shift(today(),-1))throw Error('Ngày kết thúc phải trước ngày hiện tại để tránh giải LIVE chưa đủ.');
+  const latest=globalThis.XosoStats?.lastDay?await XosoStats.lastDay(region==='ALL'?regions:[region],today()):shift(today(),-1);
+  if(!toEdited)$('To').value=latest;
+  const to=$('To').value||latest;if(to>latest)throw Error('Ngày '+to+' chưa quay đủ giải. Hãy chọn đến '+latest+' hoặc sớm hơn.');
   const from=shift(to,-span+1),raw=[];
   for(const r of region==='ALL'?regions:[region]){raw.push(...await load(r,from,to));set('Status','Đã tải '+r+'; đang kiểm tra đủ giải…');}
   if(requestGeneration!==generation)return;cache=normalize(raw);cacheTo=to;cacheFrom=from;const station=$('Station').value;
@@ -200,7 +202,8 @@ function invalidate(message){generation++;cache=[];cacheTo='';cacheFrom='';
  for(const suffix of ['Summary','Coverage','NumberInfo','BacktestStatus','WeekChart'])$(suffix).textContent='';
  set('Status',message);
 }
-for(const id of ['Days','To'])$(id).addEventListener('change',()=>invalidate('Đã đổi thời gian. Bấm tải thống kê để xem dữ liệu mới.'));
+let toEdited=false;
+for(const id of ['Days','To'])$(id).addEventListener('change',()=>{if(id==='To')toEdited=Boolean($('To').value);invalidate('Đã đổi thời gian. Bấm tải thống kê để xem dữ liệu mới.');});
 $('Region').addEventListener('change',()=>{$('Station').innerHTML='<option value="ALL">Tất cả đài</option>';invalidate('Đã đổi miền. Bấm tải thống kê để xem dữ liệu mới.');});
 $('To').value=shift(today(),-1);
 })();
