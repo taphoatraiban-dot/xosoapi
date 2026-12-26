@@ -40,7 +40,7 @@ table{border-collapse:collapse;width:100%;font-size:13px;text-align:center}th,td
 <section id="out" class="box" aria-live="polite">Đang tải…</section>
 <p class="note">Thống kê dựa trên dữ liệu kết quả đã lưu trong hệ thống. Nếu thiếu ngày/đài, kết quả có thể không đầy đủ. Không có công cụ nào bảo đảm dự đoán số trúng.</p>
 <div class="footer">© 2026 xosothantaiapi.info</div></main>
-<script src="./common.js"></script>
+<script src="./stats-data.js?v=3"></script><script src="./common.js?v=3"></script>
 <script>
 'use strict';
 const API='https://zigpqddlhvjbjrwhfhaa.supabase.co/rest/v1/lottery_results';
@@ -88,7 +88,7 @@ function render(){
  const gaps=[...by2.keys()].map(n=>{let i=0;while(i<active.length&&!active[i].has(n))i++;return [n,i===active.length?'≥ '+i:i+'',active.length===i?'Chưa xuất hiện trong dữ liệu':''];}).sort((x,y)=>parseInt(y[1])-parseInt(x[1]));
  html='<h2>Lô tô gan (số ngày có dữ liệu không xuất hiện)</h2>'+table(['Số','Số ngày','Ghi chú'],gaps.map(x=>x.map(h)));
  }else if(view==='pairs'){
- const pairs=[];for(let i=0;i<50;i++){let n=String(i).padStart(2,'0'),rev=n[1]+n[0];pairs.push([n+' – '+rev,String((by2.get(n)||0)+(n===rev?0:by2.get(rev)||0))]);}
+ const pairs=[];for(let i=0;i<100;i++){let n=String(i).padStart(2,'0'),rev=n[1]+n[0];if(rev<n)continue;pairs.push([n+' – '+rev,String((by2.get(n)||0)+(n===rev?0:by2.get(rev)||0))]);}
  html='<h2>Tần suất cặp đảo</h2>'+table(['Cặp','Số lần'],pairs.sort((a,b)=>Number(b[1])-Number(a[1])).map(x=>x.map(h)));
  }else if(view==='special'||view==='first'){
  const k=view==='special'?'db':'g1',list=a.flatMap(r=>numbers(r,k).map(n=>[fmt(r.date),r.province,n]));

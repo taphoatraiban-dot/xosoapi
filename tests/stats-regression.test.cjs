@@ -23,7 +23,7 @@ for(const region of ['MN','MT','MB']){
 }
 let compiled=0;
 for(const file of ['thong-ke-2-so.html','thong-ke-3-so.html','thong-ke-4-so.html','thong-ke-2-3-4-so.html']){
- const html=fs.readFileSync(file,'utf8');assert.ok(html.includes('src="./stats-data.js"'));
+ const html=fs.readFileSync(file,'utf8');assert.ok(/src="\.\/stats-data\.js(\?v=\d+)?"/.test(html));
  for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))if(!/\bsrc=/.test(m[1])){new vm.Script(m[2],{filename:file});compiled++;}
  assert.ok(!/searchParams\.set\('draw_date','lte\./.test(html),'date upper bound must not replace lower');
 }

@@ -29,7 +29,7 @@ function extractDraws(value,region,date){
         let nums=raw.map(x=>typeof x==='number'||typeof x==='string'?String(x).trim():'').filter(x=>/^\d+$/.test(x)&&x.length===(region==='MB'?({db:5,g1:5,g2:5,g3:5,g4:4,g5:4,g6:3,g7:2}[canonical]||0):prizeKeys[canonical]));
         if(nums.length)prizes[canonical]=nums;
       }
-      if(Object.keys(prizes).length)out.push({region,date,province:prov,prizes});
+      if(Object.keys(prizes).length)out.push({region,date,province:XosoStats.station(prov),prizes});
     }
     for(let [k,child] of Object.entries(v))if(!['prizes','province','station','tinh','name'].includes(k)&&child&&typeof child==='object')walk(child,prov,depth+1);
   }
