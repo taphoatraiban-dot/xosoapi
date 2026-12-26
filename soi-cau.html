@@ -49,13 +49,13 @@ function renderGhep(){
  for(const type of ['XC','B2']){
   const t=G.TYPES[type],k=G.rank(list,type),ref=G.REFERENCE[reg][type],b=G.backtest(list,type);
   const labels=t.digits===3?['Trăm','Chục','Đơn vị']:['Chục','Đơn vị'];
-  const row=(name,x)=>[name,vn(x.tested),vn(x.hits)+' / '+vn(x.expected,Number.isInteger(x.expected)||x.expected>=100?0:1),vn(x.hits/x.expected,2)+(x.expected<100?' · mẫu ít, chưa đáng tin':'')];
+  const row=(name,x)=>'<div style="padding:9px 0;border-top:1px solid #f0d0d6;font-size:14px">'+esc(name)+'<br><b>Tỷ lệ '+vn(x.hits/x.expected,2)+'</b>'+(x.expected<100?' · mẫu ít, chưa đáng tin':'')+'<br><small>Trúng '+vn(x.hits)+' lần, chọn bừa khoảng '+vn(x.expected,Number.isInteger(x.expected)||x.expected>=100?0:1)+' lần, trong '+vn(x.tested)+' kỳ</small></div>';
   const rows=[row(regionLabel+(reg==='MB'?' (11/2005 – 6/2024)':', mọi đài (11/2024 – 12/2026)'),ref)];
   if(b.tested>=100)rows.push(row('Dữ liệu đang tải',b));
   const miss=ref.tested-ref.hitDraws;
   out+=box(t.label+' · 10 số xếp đầu','<div>'+k.numbers.map(x=>'<span class="pill"><b>'+esc(x)+'</b></span>').join('')+'</div>'
    +'<p class="note">Chữ số ra nhiều: '+k.positions.map((p,i)=>labels[i]+' '+p.slice(0,3).map(x=>x.digit+' ('+x.count+')').join(', ')).join(' · ')+'</p>'
-   +statsTable(['Thử trên kỳ đã qua','Số kỳ','Trúng / chọn bừa','Tỷ lệ'],rows)
+   +'<b>Thử trên các kỳ đã qua</b>'+rows.join('')
    +'<p class="note">Khi thử, cả 10 số đều trượt ở <b>'+vn(miss)+'/'+vn(ref.tested)+' kỳ ('+vn(100*miss/ref.tested,1)+'%)</b>.</p>');
  }
  return out+'<p class="note">Tỷ lệ 1,00 là ngang chọn bừa. Phần hơn nếu có rất nhỏ, có năm và có miền còn thấp hơn chọn bừa. Đây là thống kê tham khảo, không phải số nên mua và không bảo đảm trúng.</p>';
