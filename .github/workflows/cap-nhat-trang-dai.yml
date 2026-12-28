@@ -1,11 +1,9 @@
 name: Cập nhật trang đài mỗi tối
 on:
   schedule:
-    - cron: '7 12 * * *' # 19:07 giờ Việt Nam, sau khi cả ba miền quay xong
-    # GitHub có thể trễ hoặc bỏ lượt; các lượt sau tự dừng khi không có kỳ mới.
-    - cron: '41 12 * * *' # 19:41
-    - cron: '23 13 * * *' # 20:23
-    - cron: '47 15 * * *' # 22:47
+    # GitHub thường chạy trễ 4 đến 6 tiếng, nên đặt mỗi tiếng một lượt từ 13:13 đến 23:13 giờ Việt Nam.
+    # Lượt nào không có kỳ mới đủ giải thì tự dừng, không tạo commit.
+    - cron: '13 6-16 * * *'
   workflow_dispatch:
 permissions:
   contents: write
