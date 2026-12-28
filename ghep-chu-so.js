@@ -4,6 +4,8 @@ const WINDOW=50,TOP=10;
 const TYPES={XC:{digits:3,label:'3 số cuối (XC)'},B2:{digits:2,label:'Bao 2 số'}};
 // Kết quả thử trên các kỳ đã qua, chỉ dùng dữ liệu trước mỗi kỳ. MB: 11/2005–06/2024 (bộ dữ liệu công khai). MN, MT: 11/2024–12/2026.
 const REFERENCE={"MB":{"XC":{"tested":6684,"hits":315,"expected":267,"hitDraws":307},"B2":{"tested":6684,"hits":18476,"expected":18047,"hitDraws":6352}},"MN":{"XC":{"tested":1366,"hits":23,"expected":27,"hitDraws":23},"B2":{"tested":1366,"hits":2546,"expected":2459,"hitDraws":1168}},"MT":{"XC":{"tested":1167,"hits":33,"expected":23,"hitDraws":33},"B2":{"tested":1167,"hits":2092,"expected":2101,"hitDraws":985}}};
+// Thử riêng từng thứ: mỗi lần chỉ dùng 50 kỳ cùng thứ của cùng đài, 06/2024–12/2026.
+const REFERENCE_THU={"MB":{"XC":{"tested":414,"hits":23,"expected":17,"hitDraws":22},"B2":{"tested":414,"hits":1128,"expected":1118,"hitDraws":388}},"MN":{"XC":{"tested":1323,"hits":22,"expected":26,"hitDraws":22},"B2":{"tested":1323,"hits":2453,"expected":2381,"hitDraws":1129}},"MT":{"XC":{"tested":1023,"hits":29,"expected":20,"hitDraws":29},"B2":{"tested":1023,"hits":1874,"expected":1841,"hitDraws":880}}};
 function numbers(draw,type){
  const w=TYPES[type].digits,p=draw.prizes,keys=type==='XC'?['db',draw.region==='MB'?'g6':'g7']:Object.keys(p);
  return keys.flatMap(k=>(p[k]||[]).map(String).filter(x=>/^\d+$/.test(x)&&x.length>=w).map(x=>x.slice(-w)));
@@ -37,5 +39,5 @@ function backtest(draws,type){
  }
  return {tested,hits,expected,hitDraws};
 }
-globalThis.GhepChuSo={WINDOW,TOP,TYPES,REFERENCE,numbers,complete,rank,backtest};
+globalThis.GhepChuSo={WINDOW,TOP,TYPES,REFERENCE,REFERENCE_THU,numbers,complete,rank,backtest};
 })();

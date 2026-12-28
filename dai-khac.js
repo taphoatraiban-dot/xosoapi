@@ -19,12 +19,16 @@ function pick(draws,target,date){
  }
  return [...seen].filter(([n])=>!own.has(n)).map(([s,from])=>({s,from})).sort((a,b)=>b.from.length-a.from.length||(a.s<b.s?-1:1));
 }
-// Kỳ quay tới của đài, suy từ các thứ đài đã quay trong 28 ngày gần nhất.
-function nextDate(draws,target,today){
+// Kỳ gần nhất đã quay của đài, không sau ngày today.
+function lastDraw(draws,target,today,thu=null){
+ return draws.filter(d=>same(d,target)&&d.date<=today&&(thu===null||weekday(d.date)===thu)).reduce((a,d)=>!a||d.date>a.date?d:a,null);
+}
+// Kỳ quay tới của đài, suy từ các thứ đài đã quay trong 28 ngày gần nhất. thu: chỉ xét thứ này (0–6).
+function nextDate(draws,target,today,thu=null){
  const own=draws.filter(d=>same(d,target)&&d.date<=today),days=new Set(own.filter(d=>d.date>=shift(today,-28)).map(d=>weekday(d.date)));
  const done=own.some(d=>d.date===today);
- for(let i=done?1:0;i<=7;i++)if(days.has(weekday(shift(today,i))))return shift(today,i);
+ for(let i=done?1:0;i<=7;i++)if(days.has(weekday(shift(today,i)))&&(thu===null||weekday(shift(today,i))===thu))return shift(today,i);
  return null;
 }
-globalThis.DaiKhac={DAYS,REFERENCE,shift,numbers,complete,pick,nextDate};
+globalThis.DaiKhac={DAYS,REFERENCE,shift,numbers,complete,pick,nextDate,lastDraw};
 })();

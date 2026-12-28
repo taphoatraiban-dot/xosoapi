@@ -17,4 +17,12 @@ assert.equal(K.nextDate(own, { region: 'MN', province: 'A' }, '2026-12-26'), '20
 assert.equal(K.nextDate([...own, rows[0]], { region: 'MN', province: 'A' }, '2026-12-26'), '2027-01-02');
 assert.equal(K.nextDate(own, { region: 'MN', province: 'A' }, '2026-12-21'), '2026-12-26');
 assert.equal(K.nextDate([], { region: 'MN', province: 'A' }, '2026-12-21'), null);
+// Đài quay hai thứ (thứ Hai và thứ Bảy): kỳ tới phải theo đúng thứ đã chọn.
+const hai=[d('MN','A','2026-12-21','01','02'),d('MN','A','2026-12-26','03','04')],A={region:'MN',province:'A'};
+assert.equal(K.nextDate(hai,A,'2026-12-28',1),'2026-12-28');
+assert.equal(K.nextDate(hai,A,'2026-12-28',6),'2027-01-02');
+assert.equal(K.nextDate(hai,A,'2026-12-28',3),null);
+assert.equal(K.lastDraw(hai,A,'2026-12-28',1).date,'2026-12-21');
+assert.equal(K.lastDraw(hai,A,'2026-12-28',6).date,'2026-12-26');
+assert.equal(K.lastDraw(hai,A,'2026-12-28').date,'2026-12-26');
 console.log('other-station filter checks OK');
