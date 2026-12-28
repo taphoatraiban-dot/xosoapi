@@ -12,7 +12,7 @@
 .gan-region-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}.gan-region-tabs button{background:#fff!important;color:#b7192d!important;border:1px solid #e3b3bc!important;border-radius:9px;padding:11px 3px;font-weight:750;font-size:13px}.gan-region-tabs button.selected{background:#b7192d!important;color:#fff!important}.gan-info{background:#fff5f5;border:1px solid #f1d2d7;padding:10px;border-radius:10px;margin:10px 0;font-size:13px}.gan-info b{color:#ae1429}.gan-tools{margin:12px 0}.gan-tools label{background:#fff}.gan-table td:nth-child(2),.gan-table td:nth-child(5){color:#b7192d;font-weight:800}.gan-table .stats-table{min-width:460px!important}
 </style><style>
 .panel{padding:14px!important;margin-bottom:10px!important}header{padding:13px!important}h1{font-size:23px!important}h2{font-size:20px!important;margin:4px 0 12px!important}
-.compact-info{margin:0 0 10px;background:#fff;border:1px solid #e1e6ed;border-radius:12px;padding:10px 14px;font-size:14px}.compact-info b{color:#bb1630}.subnote{color:#667085;font-size:12px}
+.scope{margin:10px 0;padding:10px 12px;border-left:4px solid #bd122a;border-radius:8px;background:#fdf1f3;color:#202938;font-size:14px;line-height:1.5}.scope:empty{display:none}.mot-ngay{margin-top:12px}.mot-ngay>div{display:flex;flex-wrap:wrap;gap:8px}.mot-ngay input{flex:1 1 150px;min-width:0}.compact-info{margin:0 0 10px;background:#fff;border:1px solid #e1e6ed;border-radius:12px;padding:10px 14px;font-size:14px}.compact-info b{color:#bb1630}.subnote{color:#667085;font-size:12px}
 #load[hidden]{display:none!important}.methods{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}.methods button{font-size:13px!important;padding:10px!important;min-height:46px!important}
 .stats-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #dce2ea;border-radius:10px;margin-top:10px}.stats-table{min-width:490px;font-size:13px!important}.stats-table th{background:#fff0f1!important;color:#a9132c!important;white-space:nowrap;position:sticky;top:0}.stats-table td,.stats-table th{border:1px solid #e3e6ec!important;padding:10px 8px!important;text-align:center!important}.stats-table td:first-child{font-weight:800;color:#b9132b}.stats-table tbody tr:nth-child(even){background:#fafbfc}
 .gan-tools{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.gan-tools label{display:inline-flex;align-items:center;gap:3px;border:1px solid #e1e4eb;border-radius:8px;padding:7px;font-size:13px;margin:0;font-weight:500}.gan-tools input{accent-color:#b9132b}
@@ -24,33 +24,47 @@
 .db-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0}.db-tabs button{padding:10px 3px!important;background:#fff!important;color:#a9152b!important;border:1px solid #e6bbc3!important;font-size:13px!important;font-weight:750}.db-tabs button.selected{background:#b7192d!important;color:#fff!important}.db-inputs{display:flex;align-items:end;flex-wrap:wrap;gap:9px;padding:12px;background:#fff6f7;border:1px solid #f0d0d6;border-radius:12px}.db-inputs label{margin:0}.db-inputs input{width:90px!important;font-size:19px!important;font-weight:750;text-align:center}.db-inputs button{padding:12px!important}.db-headline{background:#fff2cf;border-radius:9px;padding:12px;text-align:center;font-weight:750;margin:12px 0}.db-number{color:#b7192d;font-weight:900}.db-summary{font-size:13px;color:#59677b;margin:8px 0}.db-next{font-weight:800;color:#123ca0}.db-table .stats-table{min-width:520px}.db-table td:nth-child(2),.db-table td:nth-child(3){font-weight:800}.db-table td:nth-child(2) .db-tail,.db-table td:nth-child(3) .db-tail{color:#bd1830}
 </style></head><body><main>
 <header><a href="./dashboard.html">← Dashboard</a><h1>🎯 Phương pháp thống kê</h1><small>15 phương pháp · thống kê 2 số, 3 số, 4 số · đối chiếu lịch sử, không cam kết dự đoán</small></header><p class="stat-note" role="note" style="margin:14px 0;padding:11px 14px;border:1px solid #ecd9a6;border-left:4px solid #c8931f;border-radius:8px;background:#fff9e8;color:#5c4410;font-size:14px;line-height:1.55"><b>Thống kê tham khảo.</b> Số liệu chỉ mô tả các kỳ đã quay, không phải dự đoán và không bảo đảm trúng thưởng. Mỗi kỳ quay là ngẫu nhiên. <a href="./hieu-thong-ke-xo-so.html" style="color:#8a5a00;font-weight:700">Vì sao?</a></p>
-<section class="panel"><h2>Bộ lọc dữ liệu</h2><div class="flex"><div><label>Miền</label><select id="region"><option value="MB">Miền Bắc</option><option value="MN">Miền Nam</option><option value="MT">Miền Trung</option></select></div><div><label>Đài</label><select id="province"><option value="">Toàn miền</option></select></div><div><label>Thứ</label><select id="weekday"><option value="">Tất cả các thứ</option><option value="1">Thứ Hai</option><option value="2">Thứ Ba</option><option value="3">Thứ Tư</option><option value="4">Thứ Năm</option><option value="5">Thứ Sáu</option><option value="6">Thứ Bảy</option><option value="0">Chủ nhật</option></select></div><div><label>Thời gian</label><select id="days"><option value="7">7 ngày</option><option value="30">30 ngày</option><option value="60">60 ngày</option><option value="90">90 ngày</option><option value="180">180 ngày</option><option value="365" selected>365 ngày</option></select></div></div><details><summary style="margin:12px 0;cursor:pointer">Cài đặt kết nối (khi cần)</summary><label>Supabase URL</label><input id="base" value="https://zigpqddlhvjbjrwhfhaa.supabase.co"><label>Publishable / anon key</label><input id="apiKey" type="text" value="sb_publishable_U8VKihgNe0M7ff5KHB3Mvg_04ifZ7ni" autocomplete="off" readonly><small>Khóa publishable công khai, tự điền. Không dùng service_role.</small></details><p id="status" aria-live="polite">Đang chuẩn bị dữ liệu tự động…</p><button id="load" type="button" hidden>↻ Tải lại dữ liệu</button></section>
+<section class="panel"><h2>Bộ lọc dữ liệu</h2><div class="flex"><div><label>Miền</label><select id="region"><option value="MB">Miền Bắc</option><option value="MN">Miền Nam</option><option value="MT">Miền Trung</option></select></div><div><label>Đài</label><select id="province"><option value="">Toàn miền</option></select></div><div><label>Thứ</label><select id="weekday"><option value="">Tất cả các thứ</option><option value="1">Thứ Hai</option><option value="2">Thứ Ba</option><option value="3">Thứ Tư</option><option value="4">Thứ Năm</option><option value="5">Thứ Sáu</option><option value="6">Thứ Bảy</option><option value="0">Chủ nhật</option></select></div><div><label>Thời gian</label><select id="days"><option value="7">7 ngày</option><option value="30">30 ngày</option><option value="60">60 ngày</option><option value="90">90 ngày</option><option value="180">180 ngày</option><option value="365" selected>365 ngày</option></select></div></div><div class="mot-ngay"><label for="day">Hoặc xem đúng một ngày</label><div><input type="date" id="day"><button type="button" id="clearDay" hidden>Bỏ chọn ngày</button></div></div><p id="scope" class="scope" aria-live="polite"></p><details><summary style="margin:12px 0;cursor:pointer">Cài đặt kết nối (khi cần)</summary><label>Supabase URL</label><input id="base" value="https://zigpqddlhvjbjrwhfhaa.supabase.co"><label>Publishable / anon key</label><input id="apiKey" type="text" value="sb_publishable_U8VKihgNe0M7ff5KHB3Mvg_04ifZ7ni" autocomplete="off" readonly><small>Khóa publishable công khai, tự điền. Không dùng service_role.</small></details><p id="status" aria-live="polite">Đang chuẩn bị dữ liệu tự động…</p><button id="load" type="button" hidden>↻ Tải lại dữ liệu</button></section>
 <div class="compact-info">Có dữ liệu: <b id="daysCount">–</b> ngày <span id="drawCount" hidden></span><span id="stationCount" hidden></span> <span class="subnote">· Chỉ thống kê kỳ đã có kết quả</span></div>
 <section class="panel"><div class="mode-tabs"><button id="tabSoi" type="button" class="selected">🎯 PHƯƠNG PHÁP</button><button id="tabStats" type="button">📊 THỐNG KÊ</button></div><div id="soiArea"><h2>Phương pháp thống kê</h2><div id="methods" class="methods"></div><h2 id="methodTitle" style="margin-top:22px">Số nổi bật nhất</h2><div id="result">Bấm Tải dữ liệu để bắt đầu.</div></div><div id="statsArea" hidden><h2>Thống kê xổ số</h2><div id="statsMethods" class="methods"></div><h3 id="statsTitle"></h3><div id="statsResult">Bấm Tải dữ liệu để bắt đầu.</div></div></section>
-</main><script src="./stats-data.js?v=3"></script><script src="./common.js?v=3"></script><script src="./ghep-chu-so.js?v=1"></script><script src="./dai-khac.js?v=1"></script><script src="./bon-so.js?v=1"></script><script>
+</main><script src="./stats-data.js?v=3"></script><script src="./common.js?v=3"></script><script src="./ghep-chu-so.js?v=2"></script><script src="./dai-khac.js?v=2"></script><script src="./bon-so.js?v=1"></script><script>
 'use strict';
 const names=['🎯 Số Nổi Bật Nhất','👥 Hai Số Nổi Bật','🔗 Bộ 2 Số','🔗 Bộ 3 Số','⭐ Hai Số Cuối Đặc Biệt','🎯 Nhóm 10–36 Số','🔁 Số Ra 2 Lần Một Ngày','🔥 Số Ra 3 Lần Một Ngày','🔺 Tam Giác Pascal','⛔ Số Ít Xuất Hiện','📈 Số Đang Ra Liên Tiếp','🧪 Kiểm Chứng Top 10','🧮 Ghép Chữ Số Theo Vị Trí','🔄 Đài Khác Đã Ra, Đài Này Chưa','🔢 Thống Kê 4 Số'];
 let history=[],active=0,loaded=false;
 const fmtN=n=>String(n).padStart(2,'0');
 const rank=(vals)=>{let c=Array(100).fill(0);vals.forEach(v=>{let n=Number(v);if(/^\d{2}$/.test(String(v))&&n>=0&&n<100)c[n]++});return c.map((count,n)=>({s:fmtN(n),count})).sort((a,b)=>b.count-a.count||a.s.localeCompare(b.s))};
 const hits=(r)=>twoDigits(r);
-const draws=()=>getSelected(history,$('region').value,$('province').value).filter(r=>r.date>=minusDays(localDay(),Number($('days').value)-1)).filter(r=>!$('weekday').value||new Date(r.date+'T12:00:00').getDay()===Number($('weekday').value));
+const thuCua=d=>new Date(d+'T12:00:00').getDay();
+const THU=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+const thuChon=()=>$('weekday').value===''?null:Number($('weekday').value);
+// Đang tính trên những kỳ nào: hiện cả ở bộ lọc và ngay trên kết quả.
+function phamVi(ds){
+ const day=$('day').value,thu=thuChon(),today=localDay(),dates=[...new Set(ds.map(x=>x.date))].sort();
+ const noi=$('province').value||$('region').selectedOptions[0].textContent+($('region').value==='MB'?'':' (tất cả các đài)');
+ if(day)return '<b>'+esc(noi)+' · '+THU[thuCua(day)]+' '+esc(fmt(day))+'</b>'+(dates.length?'<br>Chỉ tính kết quả của ngày này.':'<br>Chưa có kết quả đủ giải của ngày này.');
+ const dau='<b>'+esc(noi)+' · '+(thu===null?'Tất cả các thứ':THU[thu])+'</b><br>';
+ if(!dates.length)return dau+'Không có kỳ nào trong '+$('days').value+' ngày qua.';
+ const cho=dates.at(-1)<today&&(thu===thuCua(today)||(thu===null&&!$('province').value));
+ return dau+'Tính '+vn(dates.length)+' ngày quay, từ '+esc(fmt(dates[0]))+' đến '+esc(fmt(dates.at(-1)))+'.'+(cho?' Hôm nay chưa có kết quả đủ giải nên chưa tính.':'');
+}
+const draws=()=>getSelected(history,$('region').value,$('province').value).filter(r=>!$('day').value||r.date===$('day').value).filter(r=>$('day').value||r.date>=minusDays(localDay(),Number($('days').value)-1)).filter(r=>$('day').value||!$('weekday').value||thuCua(r.date)===Number($('weekday').value));
 const htmlList=(a,limit=15)=>'<div>'+a.slice(0,limit).map(x=>'<span class="pill"><b>'+esc(x.s)+'</b> · '+x.count+' lần</span>').join('')+'</div>';
 const box=(title,content)=>'<div class="resultbox"><b>'+title+'</b><div style="margin-top:9px">'+content+'</div></div>';
 const vn=(x,d=0)=>x.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
-// Dùng 50 kỳ liền nhau của một đài, không theo bộ lọc thứ và thời gian.
+// Dùng 50 kỳ gần nhất của một đài, theo thứ đã chọn hoặc tính tới ngày đã chọn. Không theo Thời gian.
 function renderGhep(){
  const G=GhepChuSo,reg=$('region').value,prov=$('province').value,regionLabel=$('region').selectedOptions[0].textContent;
  if(reg!=='MB'&&!prov)return '<p class="warn">Hãy chọn một đài ở Bộ lọc phía trên. Cách này tính riêng cho từng đài.</p>';
- const list=getSelected(history,reg,prov).filter(G.complete).sort((a,b)=>a.date.localeCompare(b.date));
- if(list.length<G.WINDOW)return '<p class="warn">Mới có '+list.length+' kỳ đủ giải, cần ít nhất '+G.WINDOW+' kỳ. Hãy chọn Thời gian 365 ngày.</p>';
+ const thu=thuChon(),day=$('day').value,ten=(reg==='MB'?regionLabel:prov)+(thu===null?'':' · '+THU[thu]);
+ const list=getSelected(history,reg,prov).filter(G.complete).filter(d=>(thu===null||thuCua(d.date)===thu)&&(!day||d.date<=day)).sort((a,b)=>a.date.localeCompare(b.date));
+ if(list.length<G.WINDOW)return '<p class="warn"><b>'+esc(ten)+'</b>: mới có '+list.length+' kỳ đủ giải'+(day?' tính tới ngày '+esc(fmt(day)):'')+', cần ít nhất '+G.WINDOW+' kỳ. '+($('days').value!=='365'?'Hãy chọn Thời gian 365 ngày.':day?'Hãy chọn ngày gần đây hơn.':'Hãy chọn Tất cả các thứ.')+'</p>';
  const used=list.slice(-G.WINDOW);
- let out='<p class="note">Đếm chữ số ở từng vị trí trong '+G.WINDOW+' kỳ gần nhất ('+esc(fmt(used[0].date))+' – '+esc(fmt(used.at(-1).date))+'), rồi ghép các chữ số ra nhiều thành số. Không dùng bộ lọc Thứ.</p>';
+ let out='<p class="note"><b>'+esc(ten)+'</b>: đếm chữ số ở từng vị trí trong '+G.WINDOW+' kỳ gần nhất ('+esc(fmt(used[0].date))+' – '+esc(fmt(used.at(-1).date))+'), rồi ghép các chữ số ra nhiều thành số.</p>';
  for(const type of ['XC','B2']){
-  const t=G.TYPES[type],k=G.rank(list,type),ref=G.REFERENCE[reg][type],b=G.backtest(list,type);
+  const t=G.TYPES[type],k=G.rank(list,type),ref=(thu===null?G.REFERENCE:G.REFERENCE_THU)[reg][type],b=G.backtest(list,type);
   const labels=t.digits===3?['Trăm','Chục','Đơn vị']:['Chục','Đơn vị'];
   const row=(name,x)=>'<div style="padding:9px 0;border-top:1px solid #f0d0d6;font-size:14px">'+esc(name)+'<br><b>Tỷ lệ '+vn(x.hits/x.expected,2)+'</b>'+(x.expected<100?' · mẫu ít, chưa đáng tin':'')+'<br><small>Trúng '+vn(x.hits)+' lần, chọn bừa khoảng '+vn(x.expected,Number.isInteger(x.expected)||x.expected>=100?0:1)+' lần, trong '+vn(x.tested)+' kỳ</small></div>';
-  const rows=[row(regionLabel+(reg==='MB'?' (11/2005 – 6/2024)':', mọi đài (11/2024 – 12/2026)'),ref)];
+  const rows=[row(regionLabel+(thu!==null?', thử riêng từng thứ (06/2024 – 12/2026)':reg==='MB'?' (11/2005 – 6/2024)':', mọi đài (11/2024 – 12/2026)'),ref)];
   if(b.tested>=100)rows.push(row('Dữ liệu đang tải',b));
   const miss=ref.tested-ref.hitDraws;
   out+=box(t.label+' · 10 số xếp đầu','<div>'+k.numbers.map(x=>'<span class="pill"><b>'+esc(x)+'</b></span>').join('')+'</div>'
@@ -60,16 +74,18 @@ function renderGhep(){
  }
  return out+'<p class="note">Tỷ lệ 1,00 là ngang chọn bừa. Phần hơn nếu có rất nhỏ, có năm và có miền còn thấp hơn chọn bừa. Đây là thống kê tham khảo, không phải số nên mua và không bảo đảm trúng.</p>';
 }
-// Đầu đuôi các đài khác đã ra trong 3 ngày, trừ số đài đang chọn đã ra. Không theo bộ lọc thứ và thời gian.
+// Đầu đuôi các đài khác đã ra trong 3 ngày, trừ số đài đang chọn đã ra. Theo thứ hoặc ngày đã chọn, không theo Thời gian.
 function renderDaiKhac(){
  const K=DaiKhac,reg=$('region').value,prov=$('province').value;
  if(reg!=='MB'&&!prov)return '<p class="warn">Hãy chọn một đài ở Bộ lọc phía trên. Cách này so đài đó với các đài khác.</p>';
- const target={region:reg,province:prov},name=reg==='MB'?'Miền Bắc':prov,list=history.filter(K.complete),date=K.nextDate(list,target,localDay());
+ const target={region:reg,province:prov},name=reg==='MB'?'Miền Bắc':prov,list=history.filter(K.complete),thu=thuChon(),day=$('day').value,date=day||K.nextDate(list,target,localDay(),thu);
  if(!date)return '<p class="warn">Chưa đủ dữ liệu gần đây của đài này. Hãy chọn Thời gian từ 30 ngày.</p>';
- const picks=K.pick(list,target,date),ref=K.REFERENCE[reg],region=$('region').selectedOptions[0].textContent,miss=ref.tested-ref.hitDraws,wait=date>localDay();
- let out='<p class="note">Kỳ quay tới của <b>'+esc(name)+'</b>: '+esc(fmt(date))+'. Xem đầu đuôi các đài khác từ '+esc(fmt(K.shift(date,-K.DAYS)))+', bỏ những số '+esc(name)+' đã ra trong khoảng đó. Miền quay sau được tính thêm miền quay trước trong cùng ngày.'+(wait?' <b>Danh sách còn thay đổi</b> khi có thêm kết quả trước ngày quay.':'')+'</p>';
- const pills=a=>a.map(x=>'<span class="pill" title="'+esc(x.from.map(f=>f.province+' '+fmt(f.date)).join(', '))+'"><b>'+esc(x.s)+'</b>'+(x.from.length>1?' · '+x.from.length+' lần':'')+'</span>').join('');
- out+=box('Đầu đuôi · '+picks.length+' số',picks.length?pills(picks):'Chưa có số nào vì chưa tới các ngày cần xem. Hãy quay lại gần ngày quay.');
+ const picks=K.pick(list,target,date),ref=K.REFERENCE[reg],region=$('region').selectedOptions[0].textContent,miss=ref.tested-ref.hitDraws,wait=date>localDay(),pills=a=>a.map(x=>'<span class="pill" title="'+esc(x.from.map(f=>f.province+' '+fmt(f.date)).join(', '))+'"><b>'+esc(x.s)+'</b>'+(x.from.length>1?' · '+x.from.length+' lần':'')+'</span>').join('');
+ let out='<p class="note">'+(day?'Kỳ của':'Kỳ quay tới của')+' <b>'+esc(name)+'</b>: <b>'+THU[thuCua(date)]+' '+esc(fmt(date))+'</b>. Xem đầu đuôi các đài khác từ '+esc(fmt(K.shift(date,-K.DAYS)))+', bỏ những số '+esc(name)+' đã ra trong khoảng đó. Miền quay sau được tính thêm miền quay trước trong cùng ngày.'+(wait?' <b>Danh sách còn thay đổi</b> khi có thêm kết quả trước ngày quay.':'')+'</p>';
+ out+=box('Đầu đuôi · '+picks.length+' số',picks.length?pills(picks):wait?'Chưa có số nào vì chưa tới các ngày cần xem. Danh sách bắt đầu có từ '+esc(fmt(K.shift(date,-K.DAYS)))+'.':'Không có số nào.');
+ const qua=day?K.lastDraw(list.filter(d=>d.date===day),target,day):K.lastDraw(list,target,localDay(),thu);
+ if(qua){const cu=K.pick(list,target,qua.date),co=new Set(cu.map(x=>x.s)),ra=K.numbers(qua),trung=ra.filter(x=>co.has(x)).length;
+  out+=box((day?'Đối chiếu với kết quả ':'Kỳ '+(thu===null?'':THU[thu]+' ')+'gần nhất đã quay · ')+esc(fmt(qua.date)),(day?'':pills(cu))+'<p class="note">Đầu đuôi đã ra: <b>'+ra.map(esc).join(', ')+'</b>. Danh sách '+cu.length+' số có '+trung+'/'+ra.length+' số trúng, chọn bừa '+cu.length+' số thì trung bình khoảng '+vn(cu.length*ra.length/100,1)+'.</p>')}
  out+=box('Thử trên các kỳ đã qua · '+esc(region),'<b>Tỷ lệ '+vn(ref.hits/ref.expected,2)+'</b><br><small>Trúng '+vn(ref.hits)+' lần, chọn bừa cùng số lượng khoảng '+vn(ref.expected)+' lần, trong '+vn(ref.tested)+' kỳ (01/2025 – 12/2026). Trung bình mỗi kỳ có '+ref.size+' số trong danh sách.</small><p class="note">Cả danh sách đều trượt ở <b>'+vn(miss)+'/'+vn(ref.tested)+' kỳ ('+vn(100*miss/ref.tested,1)+'%)</b>.</p>');
  return out+'<p class="note">Tỷ lệ 1,00 là ngang chọn bừa. Danh sách dài nên dễ có số trúng, không có nghĩa là cách này tốt. Tính cả ba miền chỉ hơn chọn bừa khoảng 3% và có thể do may. Đây là thống kê tham khảo, không phải số nên mua và không bảo đảm trúng.</p>';
 }
@@ -102,14 +118,14 @@ function render(){
   const ds=draws(),vals=ds.flatMap(hits),ranks=rank(vals),n=vals.length;
   const days=[...new Set(ds.map(x=>x.date))].sort();const recent=days.slice(-7);const recentRows=ds.filter(x=>recent.includes(x.date));
   const recentRanks=rank(recentRows.flatMap(hits));const special=ds.flatMap(x=>(x.prizes.db||[]).map(v=>({s:v.slice(-2),date:x.date,province:x.province})));
-  $('daysCount').textContent=days.length;$('drawCount').textContent=n;$('stationCount').textContent=new Set(ds.map(x=>x.province)).size;
-  if(!n){$('result').innerHTML='<p class="warn">Không có kết quả trong khoảng đã chọn. Thử đổi miền/đài hoặc ngày.</p>';return}
+  const scope=phamVi(ds);$('scope').innerHTML=scope;$('daysCount').textContent=days.length;$('drawCount').textContent=n;$('stationCount').textContent=new Set(ds.map(x=>x.province)).size;
+  if(!n&&!(active===13&&$('day').value)){$('result').innerHTML='<p class="warn">Không có kết quả trong khoảng đã chọn. Thử đổi miền/đài hoặc ngày.</p>';return}
   let out='';const note='<p class="note">Đây là mô tả tần suất lịch sử, không có cơ sở khẳng định kỳ sau sẽ lặp lại.</p>';
   if(active===0){out=box('Số xuất hiện nhiều nhất',htmlList(ranks,1))+box('Top 10',htmlList(ranks,10))+note}
   if(active===1){out=box('Hai số có tần suất cao nhất',htmlList(ranks,2))+note}
   if(active===2||active===3){let k=active===2?2:3;let combos=[];let a=ranks.slice(0,10);function walk(prefix,start){if(prefix.length===k){let s=prefix.map(x=>x.s).join(' – ');let shared=days.filter(d=>{let seen=new Set(ds.filter(x=>x.date===d).flatMap(hits));return prefix.every(x=>seen.has(x.s))}).length;combos.push({s,count:shared});return}for(let i=start;i<a.length;i++)walk([...prefix,a[i]],i+1)}walk([],0);combos.sort((a,b)=>b.count-a.count);out=box('Nhóm cùng xuất hiện trong một ngày (không tính dự đoán)',htmlList(combos,10))+note}
-  if(active===4){out=box('Hai số cuối giải đặc biệt',htmlList(rank(special.map(x=>x.s)),12))+box('Giải đặc biệt gần nhất',special.sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12).map(x=>'<div>'+esc(fmt(x.date))+' · '+esc(x.province)+' · <b>'+esc(x.s)+'</b></div>').join(''))+note}
-  if(active===5){let top=ranks.slice(0,36);const dan=(k)=>{let nums=top.slice(0,k).map(x=>x.s);return box('Dàn '+k+' số (theo tần suất)','<div class="dan-numbers">'+nums.map(x=>'<span class="pill"><b>'+esc(x)+'</b></span>').join('')+'</div><button type="button" class="copy-dan" data-copy="'+nums.join(' ')+'">📋 Sao chép dàn '+k+' số</button>')};out=dan(10)+dan(20)+dan(36)+note}
+  if(active===4){out=box('Hai số cuối giải đặc biệt',htmlList(rank(special.map(x=>x.s)).filter(x=>x.count),12))+box('Giải đặc biệt gần nhất',special.sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12).map(x=>'<div>'+esc(fmt(x.date))+' · '+esc(x.province)+' · <b>'+esc(x.s)+'</b></div>').join(''))+note}
+  if(active===5){let top=ranks.filter(x=>x.count).slice(0,36);const dan=(k)=>{let nums=top.slice(0,k).map(x=>x.s);return box('Dàn '+k+' số (theo tần suất)','<div class="dan-numbers">'+nums.map(x=>'<span class="pill"><b>'+esc(x)+'</b></span>').join('')+'</div><button type="button" class="copy-dan" data-copy="'+nums.join(' ')+'">📋 Sao chép dàn '+k+' số</button>')};out=[10,20,36].filter((k,i,a)=>!i||top.length>a[i-1]).map(k=>dan(Math.min(k,top.length))).join('')+note}
   if(active===6||active===7){let min=active===6?2:3;let all=[];for(let d of days){let c=rank(ds.filter(x=>x.date===d).flatMap(hits));for(let x of c)if(x.count>=min)all.push(x.s)}out=box('Số xuất hiện ít nhất '+min+' lần trong cùng ngày',htmlList(rank(all).filter(x=>x.count>0),15))+note}
   if(active===8){let s=special.sort((a,b)=>b.date.localeCompare(a.date)).slice(0,2);if(s.length<2)out='<p class="warn">Cần tối thiểu 2 kỳ đặc biệt.</p>';else{let digits=(s[0].s+s[1].s).split('').map(Number);let rows=[digits];while(rows.at(-1).length>1){let prev=rows.at(-1),next=[];for(let i=0;i<prev.length-1;i++)next.push((prev[i]+prev[i+1])%10);rows.push(next)}out=box('Tam giác Pascal (minh họa phép cộng modulo 10)',rows.map(x=>'<div class="num">'+x.join(' ')+'</div>').join(''))+'<p class="note">Cách dựng này mang tính minh họa toán học; không có bằng chứng giúp dự đoán xổ số.</p>'}}
   if(active===9){let lowest=[...ranks].sort((a,b)=>a.count-b.count||a.s.localeCompare(b.s));out=box('Các số ít xuất hiện nhất',htmlList(lowest,15))+note}
@@ -117,19 +133,29 @@ function render(){
   if(active===12)out=renderGhep();
   if(active===13)out=renderDaiKhac();
   if(active===14)out=renderBonSo(ds);
-  if(active===11){let earlier=ds.filter(x=>!recent.includes(x.date)).flatMap(hits),train=rank(earlier),test=recentRows.flatMap(hits),set=new Set(test);let top=train.slice(0,10);let found=top.filter(x=>set.has(x.s));out=box('Kiểm chứng đơn giản: Top 10 giai đoạn trước',htmlList(top,10))+box('Số có xuất hiện trong 7 ngày có dữ liệu gần nhất',found.length+'/10 số · '+found.map(x=>x.s).join(', '))+'<p class="note">Chỉ là kiểm tra ngoài mẫu sơ bộ, không phải dự đoán. Chưa có đủ dữ liệu để xác nhận hiệu quả.</p>'}
-  $('result').innerHTML=out;
+  if(active===11&&days.length<=7)out='<p class="warn">Mục này so các kỳ trước với 7 ngày quay gần nhất, nhưng bộ lọc chỉ có '+days.length+' ngày quay. Hãy '+($('day').value?'bỏ chọn ngày.':'chọn Thời gian dài hơn hoặc Tất cả các thứ.')+'</p>';
+  else if(active===11){let earlier=ds.filter(x=>!recent.includes(x.date)).flatMap(hits),train=rank(earlier),test=recentRows.flatMap(hits),set=new Set(test);let top=train.slice(0,10);let found=top.filter(x=>set.has(x.s));out=box('Kiểm chứng đơn giản: Top 10 giai đoạn trước',htmlList(top,10))+box('Số có xuất hiện trong 7 ngày có dữ liệu gần nhất',found.length+'/10 số · '+found.map(x=>x.s).join(', '))+'<p class="note">Chỉ là kiểm tra ngoài mẫu sơ bộ, không phải dự đoán. Chưa có đủ dữ liệu để xác nhận hiệu quả.</p>'}
+  $('result').innerHTML=(active===12||active===13?'':'<p class="scope">'+scope+'</p>')+out;
 }
 function refreshProvinces(){
  let reg=$('region').value,old=$('province').value,wd=$('weekday').value;
- let arr=[...new Set(history.filter(x=>x.region===reg&&(!wd||new Date(x.date+'T12:00:00').getDay()===Number(wd))).map(x=>x.province).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'vi'));
+ let day=$('day').value;$('clearDay').hidden=!day;
+ let arr=[...new Set(history.filter(x=>x.region===reg&&(day?x.date===day||(day===localDay()&&x.date===minusDays(day,7)):!wd||thuCua(x.date)===Number(wd))).map(x=>x.province).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'vi'));
  $('province').innerHTML='<option value="">Tất cả các đài</option>'+arr.map(p=>'<option value="'+esc(p)+'">'+esc(p)+'</option>').join('');
  if(arr.includes(old))$('province').value=old;
 }
 $('methods').innerHTML=names.map((n,i)=>'<button type="button" data-i="'+i+'">'+n+'</button>').join('');$('methods').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;active=Number(b.dataset.i);render()});
 $('region').addEventListener('change',()=>{refreshProvinces();render()});
 $('province').addEventListener('change',render);
-$('weekday').addEventListener('change',()=>{refreshProvinces();render()});
+$('weekday').addEventListener('change',()=>{$('day').value='';refreshProvinces();render()});
+$('day').max=localDay();$('day').min=minusDays(localDay(),360);
+$('day').addEventListener('change',()=>{
+ const day=$('day').value;if(day&&(day>$('day').max||day<$('day').min))$('day').value='';
+ if($('day').value)$('weekday').value='';
+ if($('day').value&&$('days').value!=='365'){$('days').value='365';autoLoad();return}
+ refreshProvinces();render();
+});
+$('clearDay').addEventListener('click',()=>{$('day').value='';$('day').dispatchEvent(new Event('change'))});
 let loadSequence=0;
 async function autoLoad(){
  const seq=++loadSequence, b=$('load');
@@ -144,7 +170,7 @@ async function autoLoad(){
  }catch(e){if(seq!==loadSequence)return;loaded=false;$('status').textContent='Không tải được dữ liệu: '+e.message+' · Bấm Tải lại dữ liệu.';b.hidden=false;render();renderStats()}
  finally{if(seq===loadSequence)b.disabled=false}
 }
-$('days').addEventListener('change',autoLoad);
+$('days').addEventListener('change',()=>{$('day').value='';autoLoad()});
 $('load').addEventListener('click',autoLoad);
 // Read only public key already stored by other pages, never use service_role.
 // Khóa publishable này được công khai trong frontend; không dùng khóa quản trị.
@@ -191,7 +217,7 @@ function renderStats(){
       '</div>'+(stationList.length===0?'<p class="gan-station-empty">Chưa có danh sách đài. Kiểm tra dữ liệu hoặc chọn Tất cả các thứ.</p>':'');
    const province=$('province').selectedOptions[0]?.textContent||'Tất cả các đài';
    const weekday=$('weekday').selectedOptions[0]?.textContent||'Tất cả các thứ';
-   const info='<div class="gan-info"><b>'+statEsc(province)+'</b> · '+statEsc(weekday)+' · '+$('days').value+' ngày<br>Đã có <b>'+dates.length+' kỳ/ngày</b> dữ liệu để thống kê. Chọn đài và thứ ở Bộ lọc phía trên để xem riêng từng đài.</div>';
+   const info='<div class="gan-info"><b>'+statEsc(province)+'</b> · '+($('day').value?'ngày '+statEsc(fmt($('day').value)):statEsc(weekday)+' · '+$('days').value+' ngày')+'<br>Đã có <b>'+dates.length+' kỳ/ngày</b> dữ liệu để thống kê. Chọn đài và thứ ở Bộ lọc phía trên để xem riêng từng đài.</div>';
    const filters='<div class="gan-tools"><b>Lọc bộ số:</b> '+[['all','Tất cả'],['even','Chẵn'],['odd','Lẻ'],['double','Kép']].map(([v,t])=>'<label><input type="radio" name="ganFilter" value="'+v+'" '+(mode===v?'checked':'')+'> '+t+'</label>').join('')+'</div>';
    out=tabs+stationButtons+info+filters+'<div class="gan-table">'+statsTable(['Bộ số','Số kỳ gan','Ngày ra gần nhất','Gan cực đại','Số kỳ có số'],rows)+'</div>';
    out+='<p class="note">Gan được tính theo số kỳ/ngày có dữ liệu trong bộ lọc, không tính ngày thiếu dữ liệu. Chọn tất cả đài: một số xuất hiện ở bất kỳ đài nào trong ngày được tính là có xuất hiện. Gan cực đại tính trong khoảng dữ liệu đã chọn.</p>';
@@ -227,7 +253,7 @@ function renderStats(){
  if(statActive===8){const totals=Array(10).fill(0);db.forEach(x=>{totals[(Number(x.two[0])+Number(x.two[1]))%10]++});out='<p class="note">Tổng = cộng hai số cuối giải đặc biệt, lấy hàng đơn vị.</p>'+statsTable(['Tổng','Số lần'],totals.map((n,i)=>[i,n]))}
  if(statActive===9){out=statsTable(['Ngày','Đài','Giải nhất'],g1.slice().reverse().map(x=>[fmt(x.date),x.province,x.n]))}
  if(statActive===10){const rows=Array.from({length:7},(_,i)=>{let sub=db.filter(x=>new Date(x.date+'T12:00:00').getDay()===i);let r=rank(sub.map(x=>x.two));return [['CN','T2','T3','T4','T5','T6','T7'][i],sub.length,r.slice(0,5).map(x=>x.s+' ('+x.count+')').join(', ')]});out=statsTable(['Thứ','Số giải ĐB','Top 5 hai số cuối'],rows)}
- $('statsResult').innerHTML=out+'<p class="note">Chỉ thống kê trên các kỳ có dữ liệu đã tải, không phải xác suất dự đoán trúng.</p>';
+ $('statsResult').innerHTML='<p class="scope">'+phamVi(ds)+'</p>'+out+'<p class="note">Chỉ thống kê trên các kỳ có dữ liệu đã tải, không phải xác suất dự đoán trúng.</p>';
 }
 $('statsResult').addEventListener('keydown',e=>{if(e.target.id==='dbSearchInput'&&e.key==='Enter'){dbSearchNumber=e.target.value.replace(/\D/g,'').slice(0,2);renderStats()}});
 $('statsResult').addEventListener('change',e=>{if(e.target.name==='ganFilter')renderStats()});
@@ -249,7 +275,7 @@ $('statsMethods').addEventListener('click',e=>{const b=e.target.closest('button'
 function switchMode(mode){const stat=mode==='stats';$('statsArea').hidden=!stat;$('soiArea').hidden=stat;$('tabStats').classList.toggle('selected',stat);$('tabSoi').classList.toggle('selected',!stat);if(stat)renderStats()}
 $('tabSoi').addEventListener('click',()=>switchMode('soi'));
 $('tabStats').addEventListener('click',()=>switchMode('stats'));
-['region','province','weekday','days'].forEach(id=>$(id).addEventListener('change',()=>{if(!$('statsArea').hidden)renderStats()}));
+['region','province','weekday','days','day'].forEach(id=>$(id).addEventListener('change',()=>{if(!$('statsArea').hidden)renderStats()}));
 window.addEventListener('load',()=>{refreshProvinces();autoLoad()});
 
 render();
